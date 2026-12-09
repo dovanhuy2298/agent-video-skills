@@ -11,6 +11,16 @@ Bốn skill làm video (cùng một skill để tuỳ biến chúng) giúp biế
 | [`pixel-video`](skills/pixel-video) | Video pixel art 8-bit kèm nhạc chiptune: cảnh, nhân vật và nhạc mô tả trong một file JSON, vẽ bằng engine dùng chung | Pixel art cổ điển, phóng lên 1080p |
 | [`vox-style`](skills/vox-style) | Video tài liệu giải thích có bản đồ, tài liệu highlight, ảnh cắt collage | Chất liệu giấy, ảnh cắt, typography, kèm quy trình hoàn thiện âm thanh |
 
+
+### Xem trước
+
+| | |
+|---|---|
+| ![what-if-toon preview](docs/media/what-if-toon.webp)<br>`what-if-toon` | ![map-3d-history preview](docs/media/map-3d-history.webp)<br>`map-3d-history` |
+| ![pixel-video preview](docs/media/pixel-video.webp)<br>`pixel-video` | ![vox-style preview](docs/media/vox-style.webp)<br>`vox-style` |
+
+Các đoạn ngắn render từ project mẫu của từng skill (khoảng 8 giây, không có giọng đọc), không phải video hoàn chỉnh.
+
 ### Tuỳ biến theo ý bạn: `custom-video-skill`
 
 Skill thứ tư, [`custom-video-skill`](skills/custom-video-skill), giúp bạn chỉnh ba skill trên. Nói "tuỳ biến skill what-if-toon" (hoặc `/custom-video-skill`), agent sẽ hỏi bạn muốn chỉnh skill nào, hỏi nhanh từng mảng (giọng và ngôn ngữ, font và màu, nhân vật, kiểu bản đồ, độ dài kịch bản, thumbnail, các cổng duyệt...), đưa kế hoạch thay đổi, rồi áp dụng vào **bản sao riêng** nên cập nhật skill gốc không ghi đè thay đổi của bạn. Sau đó kiểm tra bằng preview ngắn và ghi nhật ký thay đổi.

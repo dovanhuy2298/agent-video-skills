@@ -13,6 +13,16 @@ Four video skills (plus one that customizes them) that turn an idea into a finis
 | [`pixel-video`](skills/pixel-video) | 8-bit pixel art videos with chiptune music: scenes, characters and a soundtrack described in one JSON spec, rendered by a shared engine | Retro pixel art, upscaled to 1080p |
 | [`vox-style`](skills/vox-style) | Documentary explainers with maps, highlighted documents and collage | Paper texture, cut-out photos, typography, plus an audio finishing workflow |
 
+
+### Previews
+
+| | |
+|---|---|
+| ![what-if-toon preview](docs/media/what-if-toon.webp)<br>`what-if-toon` | ![map-3d-history preview](docs/media/map-3d-history.webp)<br>`map-3d-history` |
+| ![pixel-video preview](docs/media/pixel-video.webp)<br>`pixel-video` | ![vox-style preview](docs/media/vox-style.webp)<br>`vox-style` |
+
+Short clips rendered from each skill's starter template (about 8 seconds, with no narration), not finished productions.
+
 ### Make them yours: `custom-video-skill`
 
 A fourth skill, [`custom-video-skill`](skills/custom-video-skill), helps you adapt the three above. Say "customize the what-if-toon skill" (or `/custom-video-skill`) and the agent asks which skill, interviews you with short questions (voice and language, fonts and colors, characters, map look, script length, thumbnail, approval gates...), shows a change plan, then applies it to a **personal copy** so updates to the originals never overwrite your changes. It verifies with a short preview and keeps a change log.
