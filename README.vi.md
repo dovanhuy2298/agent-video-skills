@@ -16,10 +16,10 @@ Bốn skill làm video (cùng một skill để tuỳ biến chúng) giúp biế
 
 | | |
 |---|---|
-| ![what-if-toon preview](docs/media/what-if-toon.webp)<br>`what-if-toon` | ![map-3d-history preview](docs/media/map-3d-history.webp)<br>`map-3d-history` |
-| ![pixel-video preview](docs/media/pixel-video.webp)<br>`pixel-video` | ![vox-style preview](docs/media/vox-style.webp)<br>`vox-style` |
+| ![what-if-toon preview](docs/media/what-if-toon.webp)<br>`what-if-toon` · [▶ xem có tiếng](docs/media/what-if-toon.mp4) | ![map-3d-history preview](docs/media/map-3d-history.webp)<br>`map-3d-history` · [▶ xem có tiếng](docs/media/map-3d-history.mp4) |
+| ![pixel-video preview](docs/media/pixel-video.webp)<br>`pixel-video` · [▶ xem có tiếng](docs/media/pixel-video.mp4) | ![vox-style preview](docs/media/vox-style.webp)<br>`vox-style` · [▶ xem có tiếng](docs/media/vox-style.mp4) |
 
-Các đoạn ngắn render từ project mẫu của từng skill (khoảng 8 giây, không có giọng đọc), không phải video hoàn chỉnh.
+Các đoạn ngắn render từ project mẫu của từng skill (khoảng 8 giây, không có giọng đọc), không phải video hoàn chỉnh. Tiếng là giọng tiếng Việt tổng hợp (VieNeu-TTS, chạy bằng container `tts-local`) và nhạc chiptune của pixel-video, đều do máy tạo, không dùng âm thanh của bên thứ ba.
 
 ### Tuỳ biến theo ý bạn: `custom-video-skill`
 

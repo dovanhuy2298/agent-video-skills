@@ -18,10 +18,10 @@ Four video skills (plus one that customizes them) that turn an idea into a finis
 
 | | |
 |---|---|
-| ![what-if-toon preview](docs/media/what-if-toon.webp)<br>`what-if-toon` | ![map-3d-history preview](docs/media/map-3d-history.webp)<br>`map-3d-history` |
-| ![pixel-video preview](docs/media/pixel-video.webp)<br>`pixel-video` | ![vox-style preview](docs/media/vox-style.webp)<br>`vox-style` |
+| ![what-if-toon preview](docs/media/what-if-toon.webp)<br>`what-if-toon` · [▶ with sound](docs/media/what-if-toon.mp4) | ![map-3d-history preview](docs/media/map-3d-history.webp)<br>`map-3d-history` · [▶ with sound](docs/media/map-3d-history.mp4) |
+| ![pixel-video preview](docs/media/pixel-video.webp)<br>`pixel-video` · [▶ with sound](docs/media/pixel-video.mp4) | ![vox-style preview](docs/media/vox-style.webp)<br>`vox-style` · [▶ with sound](docs/media/vox-style.mp4) |
 
-Short clips rendered from each skill's starter template (about 8 seconds, with no narration), not finished productions.
+Short clips rendered from each skill's starter template (about 8 seconds, with no narration), not finished productions. The sound is a synthetic Vietnamese voice (VieNeu-TTS, made with the `tts-local` container) and the pixel-video chiptune music, both generated, with no third-party audio.
 
 ### Make them yours: `custom-video-skill`
 
