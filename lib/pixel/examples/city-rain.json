@@ -1,0 +1,25 @@
+{
+  "meta": {"title": "City at night, rain", "seed": 21},
+  "duration": 30,
+  "timeline": [{"t": 0, "pal": "sunset"}, {"t": 9, "pal": "night"}],
+  "scene": {
+    "type": "city_night", "stars": 0, "clouds": [{"x": 20, "y": 20, "w": 40, "speed": 2.5}, {"x": 140, "y": 34, "w": 50, "speed": 1.8}],
+    "rain": {"density": 90, "speed": 100, "slant": 0.3},
+    "scroll": [{"t": 0, "v": 0}, {"t": 30, "v": 600}],
+    "bodies": [{"kind": "moon", "radius": 7, "x": 190, "y": 16}]
+  },
+  "actors": [
+    {"type": "lamppost", "x": 60, "world": true, "y": 116},
+    {"type": "lamppost", "x": 260, "world": true, "y": 116},
+    {"type": "lamppost", "x": 470, "world": true, "y": 116},
+    {"type": "sprite", "sprite": "cat_black", "x": 300, "world": true, "y": 116},
+    {"type": "car", "color": "#c0392b", "dir": 1, "y": 130, "x": [{"t": 4, "v": -40}, {"t": 12, "v": 280}]},
+    {"type": "car", "color": "#2b7ec0", "dir": -1, "y": 123, "x": [{"t": 17, "v": 280}, {"t": 26, "v": -40}]},
+    {"type": "sprite", "sprite": "girl_red", "x": 100, "glow": true, "actions": [{"from": 0, "to": 30, "do": "walk"}]}
+  ],
+  "music": {
+    "tempo": 96,
+    "progression": ["Dm", "Bb", "C", "Am", "Dm", "Bb", "C", "Am", "Dm", "Bb", "C", "Dm"],
+    "layers": {"arp": {"from_bar": 0}, "bass": {}, "lead": {"from_bar": 2, "soften_after_s": 20, "final_hold": true}, "hat": {"from_bar": 2, "to_bar": 10}}
+  }
+}

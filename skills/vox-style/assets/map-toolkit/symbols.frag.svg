@@ -1,0 +1,26 @@
+<defs>
+  <linearGradient id="gFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#c93a22"/><stop offset=".55" stop-color="#ee8a2c"/><stop offset="1" stop-color="#f7d54a"/></linearGradient>
+  <g id="yuan">
+    <path d="M-64 -16 L-54 5 Q-50 9 -42 9 L46 9 Q60 7 68 -22 L55 -14 L-52 -14Z" fill="#2b2620"/>
+    <path d="M-64 -16 L-57 -36 L-40 -36 L-38 -14Z" fill="#3f372d"/>
+    <path d="M-24 -14 L-22 -28 L22 -28 L24 -14Z" fill="#3f372d"/>
+    <path d="M-27 -28 L0 -34 L27 -28Z" fill="#2b2620"/>
+    <line x1="-10" y1="-14" x2="-10" y2="-84" stroke="#2b2620" stroke-width="3.5"/>
+    <line x1="30" y1="-14" x2="30" y2="-70" stroke="#2b2620" stroke-width="3.5"/>
+    <path d="M-8 -80 L22 -74 L22 -26 L-8 -24Z" fill="#eadfc8" stroke="#2b2620" stroke-width="1.6"/>
+    <path d="M-8 -66 L22 -62 M-8 -52 L22 -50 M-8 -38 L22 -37" stroke="#8a7c63" stroke-width="1.2" fill="none"/>
+    <path d="M32 -66 L54 -61 L54 -26 L32 -24Z" fill="#eadfc8" stroke="#2b2620" stroke-width="1.6"/>
+    <path d="M32 -54 L54 -52 M32 -42 L54 -41" stroke="#8a7c63" stroke-width="1.2" fill="none"/>
+    <path d="M-10 -84 L-10 -76 L8 -80Z" fill="#c4a33d"/>
+    <path d="M-30 -2 H44" stroke="#f4ebda" stroke-width="1.4" opacity=".45"/>
+  </g>
+  <g id="viet">
+    <path d="M-36 -9 Q-32 5 -20 6 L26 6 Q36 4 44 -12 L32 -8 L-30 -8Z" fill="#8f2a22" stroke="#2b2620" stroke-width="1"/>
+    <line x1="2" y1="-8" x2="2" y2="-52" stroke="#2b2620" stroke-width="3"/>
+    <path d="M4 -50 L30 -12 L4 -12Z" fill="#c2574a" stroke="#2b2620" stroke-width="1.4"/>
+    <path d="M4 -34 L20 -34 M4 -22 L26 -22" stroke="#7a2a22" stroke-width="1" fill="none"/>
+    <path d="M2 -52 L2 -45 L-12 -49Z" fill="#f0c230"/>
+    <path d="M-26 -1 H34" stroke="#f4ebda" stroke-width="1.2" opacity=".5"/>
+  </g>
+  <path id="flame" d="M0 0 C-11 -6 -13 -22 -4 -34 C-4 -23 2 -23 2 -31 C11 -23 13 -8 0 0Z" fill="url(#gFlame)"/>
+</defs>

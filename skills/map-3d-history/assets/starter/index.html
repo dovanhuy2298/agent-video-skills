@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<script src="assets/gsap.min.js"></script>
+<script src="assets/three.min.js"></script>
+<script src="scenario.js"></script>
+<script src="assets/tiles/meta.js"></script>
+<script src="assets/osm.js"></script><!-- tùy chọn: bỏ file này đi vẫn chạy -->
+<style>
+  @font-face{font-family:"Bahnschrift";src:local("Bahnschrift"),local("Arial Narrow"),local("Arial")}
+  @font-face{font-family:"Arial Narrow";src:local("Arial Narrow"),local("Arial")}
+  .place,.card,.clock,.credit,.mk{z-index:5}.stat{z-index:8}
+  *{box-sizing:border-box} body{margin:0;background:#111}
+  #root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#111}
+  /* chữ: font hệ thống có đủ dấu tiếng Việt; thay bằng font được cấp phép nếu cần */
+  .place{font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;font-variant:small-caps;letter-spacing:.14em;font-size:19px;color:#f0e8d2;text-shadow:0 0 6px #000,0 1px 2px #000;white-space:nowrap}
+  .relief .place{color:#2b2418;background:rgba(244,236,216,.88);padding:2px 12px;border-radius:2px;box-shadow:0 1px 4px #0005;text-shadow:none}
+  .relief .mk-label{display:block;font-size:12px;padding:3px 7px;background:#f4ecd8;color:#2b2418;box-shadow:0 1px 4px #0005}
+  .relief .stat{white-space:nowrap;background:rgba(244,236,216,.97);padding:12px 40px 14px;border-radius:2px;box-shadow:0 3px 14px #0006}
+  .relief .stat-n{color:#2b2418;text-shadow:none;font-size:60px}
+  .relief .stat-s{color:#5a4a30;text-shadow:none}
+  .relief .clock{background:rgba(244,236,216,.97);color:#1c170e;padding:4px 14px;border-radius:2px;text-shadow:none;box-shadow:0 1px 6px #0005}
+  .relief .credit{color:#1c170e;background:rgba(244,236,216,.97);padding:2px 10px;border-radius:2px;text-shadow:none}
+  .mk{width:48px}
+  .mk-label{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-2px);font:700 8px/1 Arial,sans-serif;letter-spacing:.06em;background:#fff;color:#222;padding:2px 4px;white-space:nowrap;display:none}
+  .mk-flag{width:44px;height:29px;margin-left:2px;box-shadow:0 3px 6px #0008;transform:skewY(-4deg);outline:1px solid #0006}
+  .mk-flag svg{display:block;width:100%;height:100%}
+  .mk-pole{width:2px;height:30px;margin-left:3px;background:#2a2118;margin-top:-1px}
+  .mk-foot{position:absolute;left:-4px;bottom:-5px;width:58px;height:14px;border-radius:50%;background:radial-gradient(#000a,#0000 70%)}
+  .stat{font-family:"Bahnschrift","Arial Narrow",Arial,sans-serif;color:#f6f1e4;text-shadow:0 2px 14px #000c}
+  .stat-n{font-size:76px;font-weight:800;line-height:1;letter-spacing:-1px}
+  .stat-bar{height:4px;background:#d12a2a;margin:8px auto 10px;transform-origin:left center}
+  .stat-s{font-family:"Palatino Linotype",Georgia,serif;font-size:24px;letter-spacing:.04em}
+  .card{background:#e9ecf2;border:3px solid #4a6fa8;padding:10px 26px;font-family:"Palatino Linotype",Georgia,serif;color:#1a2a44;text-align:center;box-shadow:0 6px 18px #0008;outline:2px solid #e9ecf2;outline-offset:-8px}
+  .card b{display:block;font-size:17px;font-variant:small-caps;letter-spacing:.05em}.card i{display:block;font-size:13px;font-variant:small-caps;margin-top:3px}
+  .clock{font-family:"Bahnschrift","Arial Narrow",Arial,sans-serif;font-weight:700;font-size:26px;color:#cfc7ad;letter-spacing:.04em;text-shadow:0 1px 8px #000}
+  .credit{font:11px "Palatino Linotype",Georgia,serif;color:#e8dfc8;opacity:.6;text-shadow:0 1px 3px #000}
+</style></head>
+<body>
+<div id="root" data-composition-id="map3d" data-start="0" data-duration="30" data-width="1920" data-height="1080" data-fps="30">
+<!--TILES-->
+<!--/TILES-->
+<!--NARRATION-->
+<!--/NARRATION-->
+</div>
+<script>
+  // Timeline đăng ký ở đây (lint đọc index.html); js/scene.js gắn onUpdate vào nó.
+  window.__timelines=window.__timelines||{};
+  window.__mapTL=window.__timelines["map3d"]=gsap.timeline({paused:true});
+</script>
+<script src="js/scene.js"></script>
+</body></html>

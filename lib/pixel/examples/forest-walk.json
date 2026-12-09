@@ -1,0 +1,23 @@
+{
+  "meta": {"title": "Forest walk, night to dawn", "seed": 11},
+  "duration": 30,
+  "timeline": [{"t": 0, "pal": "night"}, {"t": 8, "pal": "night"}, {"t": 20, "pal": "dawn"}, {"t": 28, "pal": "day"}],
+  "scene": {
+    "type": "forest", "stars": 70,
+    "scroll": [{"t": 0, "v": 0}, {"t": 12, "v": 340}, {"t": 15, "v": 340}, {"t": 30, "v": 760}],
+    "bodies": [{"kind": "moon", "radius": 7, "x": 70, "y": [{"t": 0, "v": 30}, {"t": 19, "v": 60}, {"t": 24, "v": 96}]},
+               {"kind": "sun", "radius": 8, "x": 170, "y": [{"t": 18, "v": 100}, {"t": 30, "v": 46, "ease": "out"}]}],
+    "foreground": [{"x": 330, "w": 14, "par": 1.4}]
+  },
+  "actors": [
+    {"type": "campfire", "x": 450, "world": true},
+    {"type": "fireflies", "count": 18, "y0": 72, "y1": 116},
+    {"type": "sprite", "sprite": "fox", "x": 478, "world": true, "flip": true, "actions": [{"from": 0, "to": 30, "do": "sit"}]},
+    {"type": "sprite", "sprite": "girl_red", "x": 62, "glow": true, "actions": [{"from": 0.5, "to": 12, "do": "walk"}, {"from": 15, "to": 30, "do": "walk"}]}
+  ],
+  "music": {
+    "tempo": 64,
+    "progression": ["Am", "F", "C", "G", "Am", "F", "C", "G"],
+    "layers": {"arp": {"from_bar": 0}, "bass": {}, "lead": {"from_bar": 2, "soften_after_s": 14, "final_hold": true}, "hat": {"from_bar": 4, "to_bar": 6}}
+  }
+}

@@ -1,0 +1,4 @@
+three.min.js  three.js r149 (UMD build), MIT. https://threejs.org/  Header giữ nguyên.
+gsap.min.js   GSAP 3.15.0, https://gsap.com/standard-license/
+Địa hình: AWS Terrain Tiles (Terrarium) - https://registry.opendata.aws/terrain-tiles/  -> assets/tiles (chạy scripts/fetch-terrain.mjs)
+Sông/đường: © OpenStreetMap contributors (ODbL) -> assets/osm.js (chạy scripts/fetch-osm.mjs)

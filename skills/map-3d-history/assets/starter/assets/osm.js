@@ -1,0 +1,1 @@
+window.OSM={water:[],roads:[]};

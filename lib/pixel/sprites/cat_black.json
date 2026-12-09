@@ -1,0 +1,5 @@
+{
+  "rows": [".G...G...", ".GGGGG...", ".GeGeG...", ".GGGGG...", "GGGGGGG..", "GGGGGGGG.", "GGGGGGGG.", ".dd..dd.."],
+  "legend": {"G": "#2c2c3e", "e": "!#ffe060", "d": "#1c1c2a"},
+  "animations": {"idle": {"fps": 1.5, "frames": [[[9, 5, "G"], [10, 4, "G"]], [[9, 6, "G"], [10, 6, "G"]]]}}
+}

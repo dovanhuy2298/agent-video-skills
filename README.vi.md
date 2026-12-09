@@ -1,0 +1,79 @@
+# Bộ skill làm video YouTube cho AI coding agent
+
+[English](README.md) | **Tiếng Việt**
+
+Bốn skill làm video (cùng một skill để tuỳ biến chúng) giúp biến một ý tưởng thành video YouTube hoàn chỉnh (MP4), dựng bằng [HyperFrames](https://www.npmjs.com/package/hyperframes). Dùng được với **Claude Code, Codex, OpenCode, Antigravity**, vì cả bốn đều đọc skill dạng thư mục có `SKILL.md`. Skill viết bằng tiếng Việt và giọng đọc mặc định là tiếng Việt. Quy trình dùng được cho mọi chủ đề.
+
+| Skill | Làm ra gì | Phong cách |
+|---|---|---|
+| [`what-if-toon`](skills/what-if-toon) | Video hoạt hình "Nếu... thì sao?" có kiến thức sinh tồn/thực tế thật: kịch bản nhiều phần, giọng đọc, phụ đề, thumbnail | Nhân vật vẽ nguệch đi lại và làm việc trong cảnh 3D ban đêm |
+| [`map-3d-history`](skills/map-3d-history) | Video bản đồ lịch sử/chiến dịch trên địa hình thật | Bản đồ nổi khối relief 2.5D, camera nghiêng, tuyến hành quân phát sáng, cờ, số liệu lớn |
+| [`pixel-video`](skills/pixel-video) | Video pixel art 8-bit kèm nhạc chiptune: cảnh, nhân vật và nhạc mô tả trong một file JSON, vẽ bằng engine dùng chung | Pixel art cổ điển, phóng lên 1080p |
+| [`vox-style`](skills/vox-style) | Video tài liệu giải thích có bản đồ, tài liệu highlight, ảnh cắt collage | Chất liệu giấy, ảnh cắt, typography, kèm quy trình hoàn thiện âm thanh |
+
+### Tuỳ biến theo ý bạn: `custom-video-skill`
+
+Skill thứ tư, [`custom-video-skill`](skills/custom-video-skill), giúp bạn chỉnh ba skill trên. Nói "tuỳ biến skill what-if-toon" (hoặc `/custom-video-skill`), agent sẽ hỏi bạn muốn chỉnh skill nào, hỏi nhanh từng mảng (giọng và ngôn ngữ, font và màu, nhân vật, kiểu bản đồ, độ dài kịch bản, thumbnail, các cổng duyệt...), đưa kế hoạch thay đổi, rồi áp dụng vào **bản sao riêng** nên cập nhật skill gốc không ghi đè thay đổi của bạn. Sau đó kiểm tra bằng preview ngắn và ghi nhật ký thay đổi.
+
+## Cài đặt nhanh
+
+Yêu cầu: Node.js 20+, ffmpeg, Chrome/Chromium (HyperFrames dùng để render), Python 3.10+ (`pip install numpy pillow` cho `pixel-video`). Docker kèm card NVIDIA chỉ cần nếu muốn tạo giọng đọc ngay trên máy.
+
+```bash
+git clone <repo-url> agent-video-skills
+cd agent-video-skills
+node install.mjs --tool <claude|codex|opencode|antigravity|antigravity-cli> [--global] [--docker]
+```
+
+Script copy skill vào đúng thư mục mà agent của bạn đọc, và sửa các đường dẫn trong tài liệu skill cho khớp nơi cài. Chạy ở thư mục project của bạn (hoặc thêm `--target <đường-dẫn-project>`), rồi **khởi động lại agent**.
+
+| `--tool` | Cài theo project (mặc định) | Cài toàn cục (`--global`) |
+|---|---|---|
+| `claude` (Claude Code) | `skills/` | `~/skills/` |
+| `codex` (Codex CLI) | `.codex/skills/` | `~/.agents/skills/` |
+| `opencode` | `.opencode/skills/` | `~/.config/opencode/skills/` |
+| `antigravity` (IDE) | `.agent/skills/` | `~/.gemini/antigravity/skills/` |
+| `antigravity-cli` | `.agents/skills/` | `~/.gemini/antigravity-cli/skills/` |
+| `agents` (chuẩn chung) | `.agents/skills/` | `~/.agents/skills/` |
+
+Ghi chú: OpenCode còn đọc `skills/` và `.agents/skills/`. Nếu bạn dùng nhiều agent, cài một lần vào `.agents/skills/` (`--tool agents`) là đủ cho OpenCode và Antigravity CLI.
+
+Tuỳ chọn: `--skills what-if-toon,vox-style` để chỉ cài một phần (`map-3d-history` luôn kéo theo `vox-style`), `--dry` để xem trước mà không ghi gì.
+
+`pixel-video` còn cần engine (`lib/pixel/` và `tools/pixel-video.py`) nằm trong project làm video. Cài theo project sẽ tự chép giúp (nếu `lib/pixel` đã có thì không ghi đè). Với cài `--global`, chạy một lần trong project: `node install.mjs --tool <tool> --skills pixel-video --engine`.
+
+### Cài thủ công (không dùng script)
+
+Copy thư mục `skills/<tên-skill>` vào đường dẫn ở bảng trên. Nhớ cài `vox-style` cùng `map-3d-history`. Trong tài liệu skill, đường dẫn dạng `skills/<tên>/...` là thư mục của skill đó, hãy thay bằng nơi bạn đã cài.
+
+### Giọng đọc (tuỳ chọn)
+
+`what-if-toon` và `map-3d-history` tạo giọng qua Docker: VieNeu-TTS (tiếng Việt) và Kokoro (tiếng Anh), sau đó Whisper căn mốc từng từ. Không cần tài khoản hay API key. Cần có `docker-compose.yml` và thư mục `docker/` ở gốc project làm video (`--docker` sẽ copy giúp):
+
+```bash
+docker compose build tts-local ai
+```
+
+Không có Docker thì tự cung cấp `narration.mp3` cùng mốc thời gian từng từ và bỏ qua bước này.
+
+## Sử dụng
+
+Mở agent trong project và nhờ bằng lời thường:
+
+- "Làm video what-if: 100 người bình thường vs 20 chuyên gia ở sa mạc" → `what-if-toon`
+- "Làm video bản đồ chiến dịch về trận Bạch Đằng" → `map-3d-history`
+- "Làm video giải thích kiểu Vox về ..." → `vox-style`
+
+Mỗi skill sẽ phỏng vấn bạn trước, rồi đi qua các cổng duyệt trước khi render. Đọc `SKILL.md` của từng skill để biết chi tiết các bước. Nếu agent không tự nhận skill, gọi tên skill trong câu lệnh (ví dụ "dùng skill what-if-toon").
+
+Muốn agent tự cài đặt giúp, hãy chỉ nó tới [SETUP_FOR_AGENT.md](SETUP_FOR_AGENT.md).
+
+## Giấy phép
+
+[Agent Video Skills License](LICENSE) (mã nguồn mở công khai nhưng có hạn chế, không phải open source chuẩn OSI):
+
+- Bạn được dùng skill để làm video, kể cả video kiếm tiền. Sản phẩm bạn làm ra thuộc về bạn.
+- Bạn được chỉnh sửa skill và bán bản đã chỉnh sửa của mình.
+- Bạn không được bán bản gốc (nguyên bản hoặc chỉ đổi nhẹ), dù bán riêng hay nằm trong gói, khoá học, listing trả phí. Tặng miễn phí thì được.
+
+Font và thư viện đi kèm giữ giấy phép riêng (xem file license). Tóm tắt này không phải tư vấn pháp lý; nội dung file license mới là căn cứ.

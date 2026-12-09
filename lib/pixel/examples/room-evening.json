@@ -1,0 +1,18 @@
+{
+  "meta": {"title": "Room, evening to night", "seed": 51},
+  "duration": 30,
+  "timeline": [{"t": 0, "pal": "day"}, {"t": 6, "pal": "sunset"}, {"t": 14, "pal": "sunset"}, {"t": 22, "pal": "night"}],
+  "scene": {
+    "type": "room", "floor_y": 100,
+    "window": {"x": 150, "y": 18, "w": 64, "h": 52},
+    "bodies": [{"kind": "sun", "radius": 8, "x": 185, "y": [{"t": 0, "v": 40}, {"t": 12, "v": 66, "ease": "in"}, {"t": 18, "v": 90}]},
+               {"kind": "moon", "radius": 6, "x": 172, "y": [{"t": 18, "v": 90}, {"t": 28, "v": 36, "ease": "smooth"}]}],
+    "items": [{"type": "rug", "x": 40, "w": 80}, {"type": "bed", "x": 8, "w": 56}, {"type": "frame", "x": 84, "y": 26},
+              {"type": "shelf", "x": 84, "y": 56, "w": 44}, {"type": "desk", "x": 118, "w": 40}, {"type": "plant", "x": 222}, {"type": "lamp", "x": 100}]
+  },
+  "actors": [
+    {"type": "sprite", "sprite": "kid", "x": [{"t": 0, "v": 40}, {"t": 10, "v": 130}], "actions": [{"from": 0, "to": 10, "do": "walk"}, {"from": 12, "to": 16, "do": "wave"}]}
+  ],
+  "music": {"tempo": 64, "progression": ["C", "Am", "F", "G", "C", "Am", "F", "C"],
+            "layers": {"arp": {"from_bar": 0}, "bass": {}, "lead": {"from_bar": 2, "soften_after_s": 20, "final_hold": true}}}
+}

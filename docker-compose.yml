@@ -1,0 +1,36 @@
+services:
+  ai:
+    build: ./docker/ai
+    image: ytb-factory-ai
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    env_file:
+      - path: .env   # holds ELEVENLABS_API_KEY; gitignored, copy from .env.example
+        required: false
+    volumes:
+      - ./videos:/work/videos
+      - ./docker/ai:/verify:ro
+      - ./samples:/work/samples
+      - whisper-cache:/cache   # model downloads persist between runs
+  tts-local:
+    build: ./docker/tts-local
+    image: ytb-factory-tts-local
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - ./docker/tts-local:/verify:ro
+      - ./samples:/work/samples
+      - tts-cache:/cache
+volumes:
+  whisper-cache:
+  tts-cache:

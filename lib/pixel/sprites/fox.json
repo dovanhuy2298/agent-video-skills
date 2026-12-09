@@ -1,0 +1,9 @@
+{
+  "rows": ["............O.O", "............OOO", "WT..OOOOOOOOOEN", "TTTOOOOOOOOOOWW", ".TOOOOOOOOOWWW.", "..OOOOOOOOOW...", "..d.d....d.d...", "..d.d....d.d..."],
+  "legend": {"O": "#e0802c", "T": "#b8561c", "W": "#f4ead0", "E": "#1a1a24", "N": "#1a1a24", "d": "#3a2418"},
+  "animations": {
+    "idle": {"fps": 1, "frames": [[]]},
+    "walk": {"fps": 6, "frames": [{"rows": {"6": ".d..d....d..d..", "7": ".d..d....d..d.."}}, {"rows": {"6": "..dd......dd...", "7": "..dd......dd..."}}]},
+    "sit": {"fps": 1, "frames": [{"rows": {"6": "..dd.....dd....", "7": "..dd.....dd...."}}]}
+  }
+}

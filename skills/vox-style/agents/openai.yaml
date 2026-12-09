@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vox Style"
+  short_description: "Documentary HyperFrames và âm thanh Premiere"
+  default_prompt: "Dùng $vox-style dựng documentary theo phong cách đã duyệt, chọn nhánh hình ảnh và quy trình âm thanh phù hợp brief."

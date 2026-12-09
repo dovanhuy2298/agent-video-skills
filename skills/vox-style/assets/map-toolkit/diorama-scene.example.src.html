@@ -1,0 +1,232 @@
+<template>
+<style>
+@font-face{font-family:'BVP';font-weight:400;src:url('assets/fonts/BeVietnamPro-Regular.ttf')}
+@font-face{font-family:'BVP';font-weight:500;src:url('assets/fonts/BeVietnamPro-Medium.ttf')}
+@font-face{font-family:'BVP';font-weight:700;src:url('assets/fonts/BeVietnamPro-Bold.ttf')}
+@font-face{font-family:'PF';font-weight:400 900;src:url('assets/fonts/PlayfairDisplay[wght].ttf')}
+@font-face{font-family:'OS';font-weight:200 700;src:url('assets/fonts/Oswald[wght].ttf')}
+*{box-sizing:border-box}body{margin:0;background:#ded1ba;font-family:'BVP',Arial,sans-serif}
+#root{position:relative;width:1280px;height:720px;overflow:hidden;color:#2a2620;background:#ded1ba url('assets/paper.png') center/cover}
+.abs{position:absolute}
+.kicker{position:absolute;left:40px;top:20px;font-family:'OS',sans-serif;font-weight:600;font-size:23px;letter-spacing:5px;color:#8f2a22;text-transform:uppercase;z-index:8;background:#f4ebda;padding:3px 14px;filter:drop-shadow(3px 4px 4px #0004)}
+#view{position:absolute;left:0;top:60px;width:884px;height:552px;overflow:hidden;z-index:2}
+#stage{position:absolute;left:0;top:-60px;width:1280px;height:720px}
+#plane{position:absolute;left:0;top:0;width:1000px;height:620px;transform-origin:0 0;overflow:hidden}
+.cap{position:absolute;left:40px;top:618px;width:844px;height:50px;padding:9px 18px;background:#f4ebda;border-left:7px solid #a93c32;font-family:'PF',Georgia,serif;font-weight:700;font-size:23px;line-height:1.25;filter:drop-shadow(4px 5px 5px #0005);z-index:8;white-space:nowrap}
+.cap b{font-family:'OS',sans-serif;letter-spacing:2px;color:#8f2a22;margin-right:8px}
+.lab{font-family:'OS',sans-serif;font-weight:600;letter-spacing:2px;text-transform:uppercase}
+.gtitle{position:absolute;left:912px;top:70px;width:340px;font-size:20px;z-index:3}
+.gnote{position:absolute;left:912px;top:98px;width:340px;font-size:16px;line-height:1.35;color:#7d2118;font-weight:700;z-index:3}
+.quote{position:absolute;left:912px;width:340px;padding:10px 14px;background:#f4ebda;font-size:17px;line-height:1.4;border-left:5px solid #2a2620;filter:drop-shadow(3px 4px 4px #0004);z-index:4}
+.quote small{display:block;margin-top:4px;color:#4a443a;font-size:16px}
+.src{position:absolute;left:40px;bottom:8px;right:40px;font-size:16px;line-height:1.25;color:#2a2620;z-index:5}
+#wipe{position:absolute;left:0;top:0;width:1280px;height:720px;background:#e9dfca url('assets/paper.png') center/cover;z-index:50}
+</style>
+<div id="root" data-composition-id="s2" data-start="0" data-duration="24" data-width="1280" data-height="720" data-layout-allow-overlap>
+<div class="kicker">Sa bàn · sáng 9/4/1288</div>
+<div id="view"><div id="stage">
+  <svg id="tray" class="abs" style="left:0;top:0" width="1280" height="720" viewBox="0 0 1280 720"></svg>
+  <div id="plane"><svg id="psvg" width="1000" height="620" viewBox="0 0 1000 620">
+    <defs>
+      <filter id="mot" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="4" seed="5"/><feColorMatrix type="matrix" values="0 0 0 0 .25  0 0 0 0 .17  0 0 0 0 .08  0 0 0 1.6 -.6"/></filter>
+      <filter id="mot2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".05 .09" numOctaves="3" seed="9"/><feColorMatrix type="matrix" values="0 0 0 0 .18  0 0 0 0 .13  0 0 0 0 .06  0 0 0 1.8 -.7"/></filter>
+      <clipPath id="cp"><rect width="1000" height="620"/></clipPath>
+      <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+    </defs>
+    <rect width="1000" height="620" fill="#dccdA6"/>
+    <rect width="1000" height="620" filter="url(#mot)" opacity=".6"/>
+    <g id="hills" fill="none" stroke="#6b5a3e" stroke-linecap="round"></g>
+    <g id="reeds" fill="none" stroke="#7d7048" stroke-linecap="round"></g>
+    <path id="seaW" d="M770 620 L1000 400 V620Z" fill="#6f8087"/>
+    <path id="tribMud" d="M330 -20 C 350 120, 440 240, 490 338" fill="none" stroke="#a69468" stroke-width="64" stroke-linecap="round"/>
+    <path id="tribW" d="M330 -20 C 350 120, 440 240, 490 338" fill="none" stroke="#6b7c83" stroke-width="40" stroke-linecap="round"/>
+    <path id="mud" d="M-40 200 C 220 130, 330 330, 520 340 S 800 470, 1040 600" fill="none" stroke="#a69468" stroke-width="262" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect width="1000" height="620" filter="url(#mot2)" opacity=".5" id="mudTex" clip-path="url(#cp)"/>
+    <path id="water" d="M-40 200 C 220 130, 330 330, 520 340 S 800 470, 1040 600" fill="none" stroke="#6b7c83" stroke-width="215" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="deep" d="M-40 200 C 220 130, 330 330, 520 340 S 800 470, 1040 600" fill="none" stroke="#4c5d63" stroke-width="64" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+    <path id="flow" d="M-40 200 C 220 130, 330 330, 520 340 S 800 470, 1040 600" fill="none" stroke="#e8efe9" stroke-width="2.2" stroke-opacity=".38" stroke-dasharray="16 26" stroke-linecap="round"/>
+    <path id="chan" d="M-40 200 C 220 130, 330 330, 520 340 S 800 470, 1040 600" fill="none" stroke="none"/>
+    <path id="junkpath" d="M330 -20 C 350 120, 440 240, 490 338 C 600 350, 740 440, 1040 600" fill="none" stroke="none"/>
+    <g id="rocks"></g>
+  </svg></div>
+  <svg id="spr" class="abs" style="left:0;top:0" width="1280" height="720" viewBox="0 0 1280 720">
+    {{SYMBOLS}}
+    <g id="lbls"></g>
+    <g id="stakesG"></g>
+    <g id="shipsG"></g>
+    <g id="arrowsG"></g>
+    <g id="fxG"></g>
+  </svg>
+</div></div>
+<!-- gauge: tide staff -->
+<svg class="abs" style="left:884px;top:128px;z-index:3" width="396" height="360" viewBox="0 0 396 360">
+  <rect x="58" y="20" width="86" height="320" fill="#f4ebda" stroke="#2a2620" stroke-width="3"/>
+  <clipPath id="gclip"><rect x="60" y="22" width="82" height="316"/></clipPath>
+  <g clip-path="url(#gclip)"><rect id="gw" x="60" y="22" width="82" height="316" fill="#6b7c83"/>
+  <path id="gwave" d="M60 22 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#dfe7e2" stroke-width="2.5" opacity=".8"/></g>
+  <g stroke="#2a2620" stroke-width="2"><path d="M144 52H162M144 82H156M144 112H162M144 142H156M144 172H162M144 202H156M144 232H162M144 262H156M144 292H162"/></g>
+  <g id="gm"><path d="M30 338 L52 327 L52 349Z" fill="#a93c32"/></g>
+  <text x="172" y="50" font-family="Oswald" font-weight="600" font-size="20" letter-spacing="2" fill="#2a2620" id="gHi">▲ TRIỀU LÊN</text>
+  <text x="172" y="326" font-family="Oswald" font-weight="600" font-size="20" letter-spacing="2" fill="#7d2118" id="gLo">▼ TRIỀU XUỐNG</text>
+</svg>
+<div class="lab gtitle">Mực nước · minh hoạ</div>
+<div class="gnote">Chưa có số đo thật về giờ và độ cao triều ngày này</div>
+<div class="cap" id="cap1"><b>①</b>Cọc được đóng ngầm xuống lòng sông, phủ cỏ lên trên</div>
+<div class="cap" id="cap2"><b>②</b>Triều lên: nước phủ kín cọc, thuyền đi lại bình thường</div>
+<div class="cap" id="cap3"><b>③</b>Thuyền nhỏ khiêu chiến rồi giả thua, quân Nguyên đuổi theo</div>
+<div class="cap" id="cap4"><b>④</b>Triều xuống: nước cạn, đầu cọc lộ ra, thuyền vướng cọc</div>
+<div class="cap" id="cap5"><b>⑤</b>Thuyền nhỏ quay lại phản công khi đoàn thuyền bị kẹt</div>
+<div class="quote" id="q1" style="top:500px">"…nhân lúc triều lên, Hưng Đạo vương cho quân ra khiêu chiến, rồi giả cách thua"<small>Đại Việt sử ký toàn thư, bản dịch 1971 (qua Znews)</small></div>
+<div class="quote" id="q2" style="top:500px">"Nước triều xuống, thuyền của giặc bị vướng cọc."<small>Đại Việt sử ký toàn thư, bản dịch 1971 (qua Znews)</small></div>
+<div class="src">SƠ ĐỒ MINH HOẠ, KHÔNG THEO TỈ LỆ · số lượng, vị trí cọc và đường đi của thuyền chỉ để minh hoạ · cọc khảo cổ thưa, cách nhau khoảng 1 m, không chắn ngang toàn sông (Tia Sáng 12/2/2020; Đại Đoàn Kết 4/4/2019)</div>
+<div id="wipe"></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.appendChild(n);return n;}
+// ---- perspective: plane (1000x620) -> screen quad
+const SRC=[[0,0],[1000,0],[1000,620],[0,620]],DST=[[120,124],[800,124],[852,570],[22,570]];
+function homography(s,d){const A=[],b=[];for(let i=0;i<4;i++){const[x,y]=s[i],[u,v]=d[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v);}
+  const n=8;for(let i=0;i<n;i++){let m=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[m][i]))m=r;[A[i],A[m]]=[A[m],A[i]];[b[i],b[m]]=[b[m],b[i]];
+    for(let r=i+1;r<n;r++){const f=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i];}}
+  const h=new Array(n);for(let i=n-1;i>=0;i--){let s2=b[i];for(let c=i+1;c<n;c++)s2-=A[i][c]*h[c];h[i]=s2/A[i][i];}return h;}
+const h=homography(SRC,DST);
+function proj(x,y){const w=h[6]*x+h[7]*y+1;return [(h[0]*x+h[1]*y+h[2])/w,(h[3]*x+h[4]*y+h[5])/w];}
+function ls(x,y){const a=proj(x,y),b=proj(x+1,y);return Math.hypot(b[0]-a[0],b[1]-a[1]);}
+document.querySelector('#plane').style.transform='matrix3d('+[h[0],h[3],0,h[6],h[1],h[4],0,h[7],0,0,1,0,h[2],h[5],0,1].join(',')+')';
+// tray (wooden frame + shadow)
+const tray=document.querySelector('#tray');
+const q=DST;const poly=(pts,a)=>el('polygon',Object.assign({points:pts.map(p=>p.join(',')).join(' ')},a),tray);
+const sh=poly(q.map(p=>[p[0]+10,p[1]+16]),{fill:'#2a2620','fill-opacity':.45,filter:'url(#trs)'});
+const defs=el('defs',{},tray);const f=el('filter',{id:'trs',x:'-10%',y:'-10%',width:'120%',height:'120%'},defs);el('feGaussianBlur',{stdDeviation:9},f);
+const out=q.map((p,i)=>{const c=[(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4,(q[0][1]+q[1][1]+q[2][1]+q[3][1])/4];const dx=p[0]-c[0],dy=p[1]-c[1],L=Math.hypot(dx,dy);return [p[0]+dx/L*16,p[1]+dy/L*12];});
+poly(out,{fill:'#5a4630',stroke:'#2a2620','stroke-width':2});
+poly(q.map((p,i)=>{const c=[(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4,(q[0][1]+q[1][1]+q[2][1]+q[3][1])/4];const dx=p[0]-c[0],dy=p[1]-c[1],L=Math.hypot(dx,dy);return [p[0]+dx/L*5,p[1]+dy/L*4];}),{fill:'none',stroke:'#c9b78e','stroke-width':1.5});
+
+// ---- terrain decoration (seeded)
+let seed=1234;const rnd=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296;};
+const hills=document.querySelector('#hills');
+function hill(cx,cy,r){for(let i=0;i<16;i++){const a=(rnd()-.5)*2.2,rr=r*(.3+rnd()*.7),x=cx+Math.sin(a)*rr*1.3,y=cy+rr*.55*(rnd()-.2)+i*1.4;
+  const w=10+rnd()*22;el('path',{d:`M${x-w} ${y+6} Q${x} ${y-w*.9} ${x+w} ${y+6}`,'stroke-width':1.4+rnd()*.6,opacity:.75},hills);
+  el('path',{d:`M${x+2} ${y-w*.35} L${x+w*.7} ${y+5}`,'stroke-width':1,opacity:.5},hills);}}
+[[110,70,90],[260,40,70],[880,70,90],[740,30,60],[120,520,80],[300,575,70],[880,300,0]].forEach(a=>{if(a[2])hill(...a);});
+const reeds=document.querySelector('#reeds');
+const chan=document.querySelector('#chan'),LC=chan.getTotalLength();
+function at(path,L,f,off){const p=path.getPointAtLength(f*L),qq=path.getPointAtLength(Math.min(L,f*L+1)),a=Math.atan2(qq.y-p.y,qq.x-p.x);return {x:p.x-Math.sin(a)*off,y:p.y+Math.cos(a)*off,a:a*180/Math.PI};}
+for(let i=0;i<120;i++){const f=rnd(),side=rnd()<.5?-1:1,p=at(chan,LC,f,side*(138+rnd()*18));
+  for(let k=0;k<3;k++){el('path',{d:`M${p.x+k*3} ${p.y} q${(rnd()-.5)*5} -9 ${(rnd()-.5)*8} -${9+rnd()*5}`,'stroke-width':1.2,opacity:.8},reeds);}}
+const J=document.querySelector('#junkpath'),LJ=J.getTotalLength();
+// rocks (Ghenh Coc, schematic)
+const rocks=document.querySelector('#rocks');
+for(let i=0;i<7;i++){const p=at(chan,LC,.86+rnd()*.05,70+rnd()*30),s=7+rnd()*8;
+  el('polygon',{points:`${p.x-s},${p.y+s*.5} ${p.x-s*.4},${p.y-s*.8} ${p.x+s*.7},${p.y-s*.5} ${p.x+s},${p.y+s*.6}`,fill:'#4a443a',stroke:'#2a2620','stroke-width':1},rocks);}
+
+// ---- sprite helpers
+const lbls=document.querySelector('#lbls');
+function label(text,px,py,dx,dy,id,color){const s=proj(px,py);const g=el('g',{id},lbls);const w=text.length*8.6+16;
+  el('rect',{x:s[0]+dx,y:s[1]+dy,width:w,height:24,fill:color||'#f4ebda',stroke:'#2a2620','stroke-width':1.2},g);
+  const t=el('text',{x:s[0]+dx+8,y:s[1]+dy+17,'font-family':'BVP','font-weight':'600','font-size':14,fill:'#2a2620'},g);t.textContent=text;return g;}
+const lUp=label('thượng nguồn',40,200,0,-52,'lUp'),lSea=label('ra biển ↘',890,540,-110,-6,'lSea'),lTrib=label('sông nhánh, nơi thuyền nhỏ ẩn nấp',330,40,30,-4,'lTrib'),lRock=label('Ghềnh Cốc (ghềnh đá)',at(chan,LC,.88,95).x,at(chan,LC,.88,95).y,-60,18,'lRock'),lStake=label('bãi cọc ngầm, phủ cỏ',at(chan,LC,.62,-120).x,at(chan,LC,.62,-120).y,-40,-58,'lStake');
+// stakes
+const stakesG=document.querySelector('#stakesG'),stakes=[],rings=[];
+for(let r=0;r<8;r++)for(let c=0;c<4;c++){
+  const fr=0.52+r*0.03,off=(c-1.5)*30+(r%2?-8:8),p=at(chan,LC,fr,off),s=proj(p.x,p.y),k=ls(p.x,p.y);
+  const g=el('g',{},stakesG);
+  el('ellipse',{cx:0,cy:1,rx:7,ry:2.6,fill:'#2a2620','fill-opacity':.35},g);
+  const ring=el('ellipse',{cx:0,cy:1,rx:11,ry:4.2,fill:'none',stroke:'#c0402c','stroke-width':1.6,opacity:0},g);
+  el('rect',{x:-2.6,y:-24,width:5.2,height:25,fill:'#7a4a2a',stroke:'#2a2620','stroke-width':.8},g);
+  el('ellipse',{cx:0,cy:-24,rx:2.6,ry:1.3,fill:'#c9a46a',stroke:'#2a2620','stroke-width':.6},g);
+  el('path',{d:'M-2.6 -14 H2.6 M-2.6 -8 H2.6',stroke:'#4d2c18','stroke-width':.7},g);
+  gsap.set(g,{x:s[0],y:s[1],scale:k*1.05,opacity:0});stakes.push(g);rings.push(ring);}
+// ships
+const shipsG=document.querySelector('#shipsG');
+const offs=[-18,10,-6,16,-14,8,0],fS=[0.78,0.735,0.69,0.645,0.60,0.555,0.51];
+const ships=[],hulls=[];
+function mkShip(id,k){const g=el('g',{},shipsG);el('ellipse',{cx:0,cy:5,rx:(id==='yuan'?62:36),ry:7,fill:'#2a2620','fill-opacity':.3},g);
+  el('ellipse',{cx:0,cy:3,rx:(id==='yuan'?56:32),ry:5,fill:'#f4ebda','fill-opacity':.55},g);
+  const u=el('use',{href:'#'+id},g);return {g,u};}
+function sprKF(path,L,ease,dur,f0,f1,off,flip,kBase,N){N=N||36;const e=gsap.parseEase(ease),outKF=[];
+  for(let i=1;i<=N;i++){const f=f0+(f1-f0)*e(i/N),p=at(path,L,f,off),s=proj(p.x,p.y),sc=ls(p.x,p.y)*kBase;
+    outKF.push({x:s[0],y:s[1],scaleX:sc*(flip?-1:1),scaleY:sc,duration:dur/N,ease:'none'});}return outKF;}
+const KY=.62,KV=.6;
+for(let i=0;i<7;i++){const s0=mkShip('yuan');ships.push(s0.g);hulls.push(s0.u);const p=at(chan,LC,.02,offs[i]),s=proj(p.x,p.y),sc=ls(p.x,p.y)*KY;gsap.set(s0.g,{x:s[0],y:s[1],scaleX:sc,scaleY:sc,opacity:0});}
+const jEndF=(()=>{let best=0,bd=1e9;const t=at(chan,LC,.88,0);for(let i=0;i<=500;i++){const p=J.getPointAtLength(i/500*LJ),d=(p.x-t.x)**2+(p.y-t.y)**2;if(d<bd){bd=d;best=i/500;}}return best;})();
+const jBackF=(()=>{let best=0,bd=1e9;const t=at(chan,LC,.80,0);for(let i=0;i<=500;i++){const p=J.getPointAtLength(i/500*LJ),d=(p.x-t.x)**2+(p.y-t.y)**2;if(d<bd){bd=d;best=i/500;}}return best;})();
+const junks=[],jOffs=[-30,0,30];
+for(let k=0;k<3;k++){const s0=mkShip('viet');junks.push(s0.g);const p=at(J,LJ,.03,0),s=proj(p.x,p.y),sc=ls(p.x,p.y)*KV;gsap.set(s0.g,{x:s[0],y:s[1],scaleX:sc,scaleY:sc,opacity:0});}
+// arrows + flames
+const arrowsG=document.querySelector('#arrowsG'),fxG=document.querySelector('#fxG'),arrows=[],flames=[],smokes=[];
+for(let k=0;k<6;k++){
+  const jp=at(chan,LC,.80,jOffs[k%3]*.8),sp=at(chan,LC,fS[k],offs[k]),a=proj(jp.x,jp.y),b=proj(sp.x,sp.y),kk=ls(sp.x,sp.y);
+  const ln=el('line',{x1:a[0],y1:a[1]-18*kk,x2:b[0],y2:b[1]-34*kk,stroke:'#f0c230','stroke-width':2.6,'stroke-linecap':'round'},arrowsG);
+  const L=Math.hypot(b[0]-a[0],b[1]-a[1]);arrows.push({ln,L});
+  const fg=el('g',{},fxG);el('use',{href:'#flame'},fg);gsap.set(fg,{x:b[0]-2*kk,y:b[1]-24*kk,scale:kk*1.05,opacity:0,svgOrigin:'0 0'});flames.push(fg);
+  const sm=el('circle',{r:8,fill:'#2a2620','fill-opacity':.5},fxG);gsap.set(sm,{x:b[0],y:b[1]-50*kk,opacity:0});smokes.push(sm);
+}
+// plane layers
+gsap.set(['#water','#deep','#mud','#flow'],{strokeDasharray:'none'});
+const LP=chan.getTotalLength();
+gsap.set('#flow',{strokeDasharray:'16 26'});
+gsap.set(['#lUp','#lSea','#lTrib','#lRock','#lStake'],{opacity:0});
+gsap.set('#gw',{svgOrigin:'101 338',scaleY:.5});gsap.set('#gm',{y:-158});gsap.set(['#gHi','#gLo'],{opacity:0});
+gsap.set('#stage',{transformOrigin:'430px 360px'});
+
+// ---- timeline
+tl.fromTo('#wipe',{x:0},{x:-1320,duration:.45,ease:'power3.inOut'},0);
+tl.fromTo(['#tray','#plane'],{opacity:0},{opacity:1,duration:.6},.3);
+tl.fromTo('#flow',{strokeDashoffset:0},{strokeDashoffset:-520,duration:24,ease:'none'},0);
+tl.fromTo(['#lUp','#lSea','#lTrib'],{opacity:0},{opacity:1,duration:.3,stagger:.15},1.8);
+tl.fromTo('#cap1',{x:-30,opacity:0},{x:0,opacity:1,duration:.35,ease:'power2.out'},3.2);
+tl.fromTo(stakes,{opacity:0},{opacity:1,duration:.25,stagger:.04},3.5);
+tl.fromTo('#lStake',{opacity:0},{opacity:1,duration:.3},4.2);
+tl.to('#cap1',{opacity:0,duration:.25},5.4);
+// tide up
+tl.fromTo('#cap2',{x:-30,opacity:0},{x:0,opacity:1,duration:.35,ease:'power2.out'},5.6);
+tl.to('#water',{attr:{'stroke-width':238},stroke:'#55686f',duration:1,ease:'power1.inOut'},5.7);
+tl.to(stakes,{opacity:.2,duration:.9},5.8);
+tl.to('#gw',{scaleY:.92,duration:1,ease:'power1.inOut'},5.7);
+tl.to('#gm',{y:-290,duration:1,ease:'power1.inOut'},5.7);
+tl.to('#gHi',{opacity:1,duration:.3},5.9);
+tl.fromTo('#q1',{x:30,opacity:0},{x:0,opacity:1,duration:.35,ease:'power2.out'},6.3);
+tl.to('#cap2',{opacity:0,duration:.25},7.9);tl.to(['#lStake','#lUp','#lTrib'],{opacity:0,duration:.3},7.9);
+// fleet in, junks lure
+tl.fromTo('#cap3',{x:-30,opacity:0},{x:0,opacity:1,duration:.35,ease:'power2.out'},8.2);
+tl.to('#stage',{scale:1.38,x:60,y:-6,duration:3.2,ease:'power2.inOut'},8.2);
+for(let i=0;i<7;i++){const t0=8.3+i*.35;
+  tl.fromTo(ships[i],{opacity:0},{opacity:1,duration:.2},t0);
+  tl.to(ships[i],{keyframes:sprKF(chan,LC,'power1.inOut',3.4,.02,fS[i],offs[i],false,KY)},t0);}
+for(let k=0;k<3;k++){const t0=8.9+k*.3;
+  tl.fromTo(junks[k],{opacity:0},{opacity:1,duration:.2},t0);
+  tl.to(junks[k],{keyframes:sprKF(J,LJ,'power1.inOut',2.6,.03,jEndF,jOffs[k]*.5,false,KV)},t0);}
+tl.to('#cap3',{opacity:0,duration:.25},12.1);
+// tide down
+tl.fromTo('#cap4',{x:-30,opacity:0},{x:0,opacity:1,duration:.35,ease:'power2.out'},12.4);
+tl.to('#water',{attr:{'stroke-width':120},stroke:'#8f9d98',duration:1.6,ease:'power1.inOut'},12.5);
+tl.to('#deep',{attr:{'stroke-width':44},duration:1.6,ease:'power1.inOut'},12.5);
+tl.to(stakes,{opacity:1,duration:1,stagger:.02},13.0);
+tl.to(rings,{opacity:1,duration:.5,stagger:.02},13.8);
+tl.to('#gw',{scaleY:.2,duration:1.6,ease:'power1.inOut'},12.5);
+tl.to('#gm',{y:-64,duration:1.6,ease:'power1.inOut'},12.5);
+tl.to('#gHi',{opacity:.25,duration:.3},12.5);tl.to('#gLo',{opacity:1,duration:.3},12.7);
+for(let i=0;i<7;i++){tl.to(ships[i],{rotation:(i%2?3:-3),duration:.5,ease:'power2.out'},13.7+i*.05);}
+tl.to('#q1',{opacity:0,duration:.3},13.7);
+tl.fromTo('#q2',{x:30,opacity:0},{x:0,opacity:1,duration:.35,ease:'power2.out'},14.1);
+tl.to('#cap4',{opacity:0,duration:.25},15.7);
+// counterattack
+tl.fromTo('#cap5',{x:-30,opacity:0},{x:0,opacity:1,duration:.35,ease:'power2.out'},16.0);
+for(let k=0;k<3;k++){const t0=16.1+k*.2;
+  tl.to(junks[k],{keyframes:sprKF(J,LJ,'power1.inOut',2.2,jEndF,jBackF,jOffs[k]*.5,true,KV)},t0);}
+arrows.forEach((a,k)=>{const t0=18.6+k*.28;
+  tl.set(a.ln,{strokeDasharray:a.L,strokeDashoffset:a.L,opacity:0},0);
+  tl.to(a.ln,{opacity:1,strokeDashoffset:0,duration:.4,ease:'power1.in'},t0);
+  tl.to(a.ln,{opacity:0,duration:.2},t0+.45);
+  tl.fromTo(flames[k],{opacity:0},{opacity:1,duration:.25},t0+.45);
+  tl.to(flames[k],{scaleY:'*=1.25',scaleX:'*=.9',duration:.18,yoyo:true,repeat:5,ease:'sine.inOut'},t0+.7);
+  tl.to(smokes[k],{opacity:.5,y:'-=26',duration:1.2,ease:'power1.out'},t0+.6);
+  tl.to(smokes[k],{opacity:0,duration:.6},t0+1.5);
+  tl.to(hulls[k],{opacity:.75,duration:.4},t0+.7);
+});
+window.__timelines=window.__timelines||{};window.__timelines['s2']=tl;
+</script>
+</template>

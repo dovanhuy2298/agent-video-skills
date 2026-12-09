@@ -1,0 +1,18 @@
+{
+  "meta": {"title": "Desert crossing", "seed": 31},
+  "duration": 30,
+  "timeline": [{"t": 0, "pal": "day"}, {"t": 8, "pal": "day"}, {"t": 17, "pal": "sunset"}, {"t": 21, "pal": "sunset"}, {"t": 28, "pal": "night"}],
+  "scene": {
+    "type": "desert", "stars": 60,
+    "scroll": [{"t": 0, "v": 0}, {"t": 30, "v": 900}],
+    "bodies": [{"kind": "sun", "radius": 9, "x": 170, "y": [{"t": 0, "v": 26}, {"t": 21, "v": 70, "ease": "in"}, {"t": 27, "v": 100}]},
+               {"kind": "moon", "radius": 6, "x": 60, "y": [{"t": 22, "v": 100}, {"t": 30, "v": 34, "ease": "smooth"}]}]
+  },
+  "camera": {"follow": "hero", "zoom": [{"t": 0, "v": 1}, {"t": 2.5, "v": 1}, {"t": 3, "v": 2}, {"t": 20, "v": 2}, {"t": 20.5, "v": 1}], "dy": -4},
+  "actors": [
+    {"type": "sprite", "id": "hero", "sprite": "nomad", "x": 100, "actions": [{"from": 0, "to": 30, "do": "walk"}]}
+  ],
+  "captions": [{"from": 0.5, "to": 4.5, "text": "Băng qua sa mạc", "pos": "top", "size": 72}],
+  "music": {"tempo": 64, "progression": ["Am", "G", "F", "E", "Am", "G", "F", "Am"],
+            "layers": {"arp": {"from_bar": 0}, "bass": {}, "lead": {"from_bar": 2, "soften_after_s": 22, "final_hold": true}, "hat": {"from_bar": 3, "to_bar": 6}}}
+}

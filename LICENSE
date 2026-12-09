@@ -1,0 +1,81 @@
+Agent Video Skills License, version 1.0
+
+Copyright (c) 2026 dovanhuy2298 (https://github.com/dovanhuy2298)
+
+This is a source-available license. It is NOT an OSI-approved open source
+license, because it restricts selling the unmodified software.
+
+1. DEFINITIONS
+
+"Software" means the files in this repository, including the skills, scripts,
+templates, documentation and configuration.
+
+"Original Work" means the Software, or any copy of it, that is unmodified or
+modified only in trivial ways. Trivial ways are: renaming, rebranding,
+translating, reformatting, repackaging, changing configuration values, or
+bundling it unchanged with other material.
+
+"Modified Version" means a version of the Software that you changed
+substantially: you added or altered functionality, content, visual style,
+workflow or rules in a way that goes beyond the trivial changes above.
+
+"Output" means videos, audio, images, scripts, thumbnails and other material
+you create by using the Software.
+
+2. USE
+
+You may use, copy and run the Software for any purpose, including commercial
+purposes, such as producing monetized videos. You may modify the Software for
+your own use.
+
+3. OUTPUT
+
+You own your Output. This license puts no restriction on it, and you do not
+need to give credit. Third-party material you add to your Output (images,
+music, fonts, map data) stays under its own terms.
+
+4. REDISTRIBUTION
+
+a) Free redistribution. You may give copies of the Original Work to others at
+   no charge, provided you include this license and the copyright notice.
+
+b) Modified Versions. You may distribute a Modified Version, free or for a
+   fee, provided that you (i) include this license and the copyright notice,
+   (ii) state clearly that you changed the Software, and (iii) do not suggest
+   that the author endorses your version.
+
+c) No selling of the Original Work. You may not sell, rent, sublicense for a
+   fee, or otherwise charge for the Original Work, alone or as a material part
+   of something else that you charge for. This includes paid downloads, paid
+   marketplace or template listings, paid memberships or communities where the
+   Original Work is a benefit, and paid courses or bundles that ship the
+   Original Work. Charging for your own separate services (for example
+   consulting, or videos you make with the Software) is allowed.
+
+5. THIRD-PARTY COMPONENTS
+
+Some files come from other projects and keep their own licenses: Be Vietnam
+Pro fonts (SIL Open Font License, see OFL.txt next to the fonts), GSAP
+(https://gsap.com/standard-license/), three.js (MIT). Map data fetched at run
+time keeps its own terms: AWS Terrain Tiles and OpenStreetMap (ODbL). This
+license does not change those terms, and you must follow them.
+
+6. TERMINATION
+
+If you breach this license, your rights under it end. They are restored if you
+stop the breach within 30 days of learning about it.
+
+7. NO WARRANTY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+8. GENERAL
+
+This license is governed by the laws of the author's country of residence. If
+a part of it is unenforceable, the rest stays in effect. The author may offer
+you a different license in writing.

@@ -1,0 +1,12 @@
+{
+  "_ghi_chu": "Bảng nhân vật mặc định (phim 001). Trường tùy chọn: domain (lĩnh vực, hiện cạnh tên), blindspot (điểm mù, để người viết nhớ). Dự án khác: đặt cast.json cùng cấu trúc ở thư mục project, build-story.mjs ưu tiên file đó. camp = trại mặc định (A|B); catch = câu cửa miệng (hiện bong bóng khi lời dẫn nhắc tới).",
+  "Bảo": { "key": "bao", "camp": "A", "shirt": "#d9622a", "pat": "M106 226 h48 M106 246 h48 M106 266 h48", "hair": "cap", "cloth": "#2d4f7c", "jacket": "#3a5a8a", "catch": "Dễ ợm!" },
+  "Hà": { "key": "ha", "camp": "A", "shirt": "#e8e4d8", "pat": "M108 232 h44 M108 252 h44", "hair": "bun", "glasses": true, "jacket": "#a8452f", "catch": "Tôi nói rồi mà!" },
+  "Tí": { "key": "ti", "camp": "A", "shirt": "#4c9a5a", "hair": "cap", "cloth": "#c23a3a", "jacket": "#2f5a3a" },
+  "Thím Sáu": { "key": "sau", "camp": "A", "shirt": "#e08aa8", "pat": "M110 230 h40 M110 250 h40", "hair": "wrap", "cloth": "#7a4aa0", "jacket": "#6a3a5a", "catch": "Từ từ coi." },
+  "Lan": { "key": "lan", "camp": "B", "shirt": "#cbb78c", "hair": "wrap", "cloth": "#2c8f8a", "glasses": true, "jacket": "#6a5a44", "catch": "Đo trước, làm sau." },
+  "Minh": { "key": "minh", "camp": "B", "shirt": "#f2f2f2", "hair": "tuft", "jacket": "#d8d8d8", "catch": "Uống đi đã!" },
+  "Cường": { "key": "cuong", "camp": "B", "shirt": "#6a7a90", "hair": "cap", "cloth": "#e8c020", "jacket": "#4a5a70", "catch": "Để tôi làm cái tời!" },
+  "Hoa": { "key": "hoa", "camp": "B", "shirt": "#3a6a4a", "hair": "bun", "glasses": true, "jacket": "#2a4a3a", "catch": "Ghi lại đã." },
+  "Tâm": { "key": "tam", "camp": "B", "shirt": "#8a8a4a", "hair": "wrap", "cloth": "#d8c89a", "jacket": "#5a5a34", "catch": "Nhìn cây đã." }
+}

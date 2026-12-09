@@ -1,0 +1,21 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:'PF';font-weight:400 900;src:url('assets/fonts/PlayfairDisplay[wght].ttf')}
+@font-face{font-family:'OS';font-weight:200 700;src:url('assets/fonts/Oswald[wght].ttf')}
+body{margin:0}#root{position:relative;width:1280px;height:720px;overflow:hidden;background:#ded1ba url('assets/paper.png') center/cover}
+#bg{position:absolute;right:{{BG_RIGHT}}px;top:{{BG_TOP}}px;width:{{BG_W}}px;height:auto;filter:contrast(1.05) saturate(.9)}
+#shade{position:absolute;inset:0;background:linear-gradient(90deg,#ded1ba 0%,#ded1bae6 38%,#ded1ba00 62%)}
+#t1{position:absolute;left:56px;top:70px;font-family:'OS',sans-serif;font-weight:700;font-size:44px;letter-spacing:8px;color:#f4ebda;background:#a93c32;padding:6px 22px}
+#t2{position:absolute;left:52px;top:158px;width:800px;font-family:'PF',Georgia,serif;font-weight:900;font-size:112px;line-height:1.0;letter-spacing:-3px;color:#2a2620;font-variant-numeric:lining-nums}
+#t2 b{color:#a93c32}
+#t3{position:absolute;left:56px;top:470px;width:700px;font-family:'PF',Georgia,serif;font-weight:800;font-size:66px;line-height:1.05;color:#8f2a22}
+#t3 span{background:#f4ebda;padding:0 12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+</style></head><body>
+<div id="root" data-composition-id="thumb" data-start="0" data-duration="1" data-width="1280" data-height="720" data-fps="30">
+<img id="bg" src="assets/bg.png">
+<div id="shade"></div>
+<div id="t1">{{KICKER}}</div>
+<div id="t2">{{LINE1}}<br><b>{{LINE2}}</b></div>
+<div id="t3">{{HOOK}}</div>
+</div>
+<script>window.__timelines=window.__timelines||{};window.__timelines["thumb"]=gsap.timeline({paused:true});</script></body></html>

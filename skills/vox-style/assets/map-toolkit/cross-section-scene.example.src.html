@@ -1,0 +1,130 @@
+<template>
+<style>
+@font-face{font-family:'BVP';font-weight:400;src:url('assets/fonts/BeVietnamPro-Regular.ttf')}
+@font-face{font-family:'BVP';font-weight:500;src:url('assets/fonts/BeVietnamPro-Medium.ttf')}
+@font-face{font-family:'BVP';font-weight:700;src:url('assets/fonts/BeVietnamPro-Bold.ttf')}
+@font-face{font-family:'PF';font-weight:400 900;src:url('assets/fonts/PlayfairDisplay[wght].ttf')}
+@font-face{font-family:'OS';font-weight:200 700;src:url('assets/fonts/Oswald[wght].ttf')}
+*{box-sizing:border-box}body{margin:0;background:#ded1ba;font-family:'BVP',Arial,sans-serif}
+#root{position:relative;width:1280px;height:720px;overflow:hidden;color:#2a2620;background:#ded1ba url('assets/paper.png') center/cover}
+.abs{position:absolute}
+.kicker{position:absolute;left:40px;top:20px;font-family:'OS',sans-serif;font-weight:600;font-size:23px;letter-spacing:5px;color:#8f2a22;text-transform:uppercase;z-index:8;background:#f4ebda;padding:3px 14px;filter:drop-shadow(3px 4px 4px #0004)}
+.h{position:absolute;left:40px;top:64px;font-family:'PF',Georgia,serif;font-weight:800;font-size:34px;line-height:1.15;letter-spacing:-.3px;width:830px}
+.card{position:absolute;left:900px;top:130px;width:340px;padding:18px 20px;background:#f4ebda;font-size:18px;line-height:1.55;filter:drop-shadow(5px 7px 6px #0004);z-index:4}
+.card .tag{display:inline-block;background:#a93c32;color:#fff;font-family:'OS',sans-serif;letter-spacing:2px;font-size:16px;padding:3px 10px;margin-bottom:8px}
+.card b{color:#8f2a22}
+.card small{display:block;margin-top:6px;font-size:16px;line-height:1.35;color:#4a443a}
+.state{position:absolute;left:900px;top:470px;width:340px;padding:12px 16px;font-family:'PF',Georgia,serif;font-weight:800;font-size:26px;line-height:1.2;background:#2a2620;color:#f4ebda;z-index:4;filter:drop-shadow(4px 5px 5px #0005)}
+.src{position:absolute;left:40px;bottom:8px;right:40px;font-size:16px;line-height:1.25;color:#2a2620;z-index:5}
+#wipe{position:absolute;left:0;top:0;width:1280px;height:720px;background:#e9dfca url('assets/paper.png') center/cover;z-index:50}
+</style>
+<div id="root" data-composition-id="s3" data-start="0" data-duration="17" data-width="1280" data-height="720" data-layout-allow-overlap>
+<div class="kicker">Mặt cắt · vì sao nước xuống mới là then chốt</div>
+<div class="h">Cọc chỉ có tác dụng trong một khoảng mực nước hẹp</div>
+<svg class="abs" style="left:0;top:0" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+  <clipPath id="pc"><rect x="40" y="112" width="822" height="488"/></clipPath>
+  <linearGradient id="gW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb2b2"/><stop offset="1" stop-color="#4a5d65"/></linearGradient>
+  <linearGradient id="gWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6f4425"/><stop offset=".45" stop-color="#b07a45"/><stop offset="1" stop-color="#5a3519"/></linearGradient>
+  <linearGradient id="gHull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4034"/><stop offset="1" stop-color="#2b2620"/></linearGradient>
+  <filter id="tex" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".04 .09" numOctaves="3" seed="3"/><feColorMatrix type="matrix" values="0 0 0 0 .2  0 0 0 0 .13  0 0 0 0 .06  0 0 0 1.7 -.6"/></filter>
+  <filter id="drop"><feDropShadow dx="4" dy="6" stdDeviation="4" flood-color="#2a2620" flood-opacity=".4"/></filter>
+</defs>
+<!-- panel -->
+<rect x="34" y="106" width="834" height="500" fill="#2a2620" opacity=".25" transform="translate(5 7)"/>
+<rect x="40" y="112" width="822" height="488" fill="#efe5cf" stroke="#2a2620" stroke-width="3"/>
+<g clip-path="url(#pc)">
+  <!-- sky hatching -->
+  <g stroke="#cdbf9f" stroke-width="1" opacity=".6"><path d="M40 150H862M40 170H862M40 190H862" stroke-dasharray="3 9"/></g>
+  <!-- bed strata (bed surface y=530) -->
+  <rect x="40" y="530" width="822" height="70" fill="#8c7b5d"/>
+  <rect x="40" y="530" width="822" height="70" filter="url(#tex)" opacity=".7"/>
+  <path d="M40 556 Q 200 548 360 558 T 700 552 T 862 560 V 600 H40Z" fill="#a8946a" opacity=".55"/>
+  <path d="M40 580 Q 260 572 420 584 T 862 578 V600H40Z" fill="#5f5036" opacity=".6"/>
+  <g fill="#3d3326" opacity=".6" id="peb"></g>
+  <path d="M40 530 H862" stroke="#2a2620" stroke-width="2.5"/>
+  <!-- stake: 1 m = 70 px; top y=393.5 (1.95 m above bed) ; total 2.7 m -> tip y=582.5 -->
+  <g id="stake">
+    <path d="M547 392 L551 389 L556 393 L561 388 L567 392 L573 394 V552 L560 583 L547 552Z" fill="url(#gWood)" stroke="#2a2620" stroke-width="2.4"/>
+    <path d="M552 400 V548 M560 396 V560 M567 400 V550" stroke="#3b2411" stroke-width="1" opacity=".55" fill="none"/>
+    <path d="M547 410 Q560 414 573 410 M547 450 Q560 454 573 450 M547 490 Q560 494 573 490" stroke="#3b2411" stroke-width="1" opacity=".4" fill="none"/>
+  </g>
+  <!-- ship (waterline at y=0 in local coords, draft 105 px = 1.5 m) -->
+  <g id="ship" filter="url(#drop)">
+    <path d="M-140 -34 L-126 50 Q-108 105 -44 105 L74 105 Q132 100 156 -40 L128 -34 Z" fill="url(#gHull)"/>
+    <path d="M-132 4 Q-10 18 146 -4 M-124 34 Q-8 48 128 30 M-110 66 Q-6 80 108 62" stroke="#f4ebda" stroke-width="1.2" opacity=".22" fill="none"/>
+    <path d="M-140 -34 L-132 -66 L-100 -66 L-94 -34Z" fill="#3f372d"/>
+    <path d="M-60 -34 L-56 -62 L56 -62 L60 -34Z" fill="#3f372d"/><path d="M-66 -62 L0 -74 L66 -62Z" fill="#2b2620"/>
+    <path d="M-140 -34 H156" stroke="#2b2620" stroke-width="4"/>
+    <line x1="-24" y1="-34" x2="-24" y2="-176" stroke="#2b2620" stroke-width="5"/>
+    <line x1="78" y1="-34" x2="78" y2="-142" stroke="#2b2620" stroke-width="5"/>
+    <path d="M-20 -168 L46 -156 L46 -70 L-20 -66Z" fill="#eadfc8" stroke="#2b2620" stroke-width="2"/>
+    <path d="M-20 -138 L46 -134 M-20 -108 L46 -105 M-20 -86 L46 -84" stroke="#8a7c63" stroke-width="1.5" fill="none"/>
+    <path d="M82 -138 L130 -128 L130 -70 L82 -66Z" fill="#eadfc8" stroke="#2b2620" stroke-width="2"/>
+    <path d="M82 -112 L130 -109 M82 -92 L130 -90" stroke="#8a7c63" stroke-width="1.5" fill="none"/>
+    <path d="M-24 -176 L-24 -160 L10 -170Z" fill="#c4a33d"/>
+    <line x1="-170" y1="0" x2="190" y2="0" stroke="#f0c230" stroke-width="2.5" stroke-dasharray="10 7"/>
+  </g>
+  <!-- water -->
+  <g id="waterG">
+    <rect id="water" x="40" y="257" width="822" height="343" fill="url(#gW)" opacity=".62"/>
+    <g id="waves" stroke="#eef5f1" stroke-width="2.2" fill="none" opacity=".75"></g>
+    <path id="wline" d="M40 257 H862" stroke="#2a2620" stroke-width="2" stroke-dasharray="14 8" opacity=".7"/>
+  </g>
+  <g id="dimShip">
+    <g id="dimD" stroke="#2a2620" stroke-width="2" fill="none"><path d="M-178 0 V105 M-186 0 H-170 M-186 105 H-170"/></g>
+    <g id="lD"><rect x="-340" y="34" width="150" height="42" fill="#f4ebda" stroke="#2a2620" stroke-width="1.2"/><text x="-332" y="52" font-family="BVP" font-weight="700" font-size="15" fill="#2a2620">mớn nước 1,5 m</text><text x="-332" y="69" font-family="BVP" font-size="14" fill="#4a443a">(giả định)</text></g>
+  </g>
+  <!-- dimensions drawn above water -->
+  <g stroke="#a93c32" stroke-width="2.4" fill="none" id="dimS"><path d="M520 393.5 V530 M512 393.5 H528 M512 530 H528"/><path d="M528 393.5 H545" stroke-dasharray="6 5"/></g>
+  <circle id="hit" cx="560" cy="392" r="26" fill="none" stroke="#a93c32" stroke-width="5" opacity="0"/>
+  <g id="splin" stroke="#a93c32" stroke-width="3" stroke-linecap="round" opacity="0"><path d="M530 372 L544 380 M590 372 L576 380 M560 354 V368"/></g>
+  <g id="lS"><rect x="304" y="440" width="200" height="44" fill="#f4ebda" stroke="#a93c32" stroke-width="1.5"/><text x="312" y="459" font-family="BVP" font-weight="700" font-size="15" fill="#2a2620">đỉnh cọc ≈ 1,95 m trên đáy</text><text x="312" y="476" font-family="BVP" font-size="14" fill="#7d2118">(1,6 – 2,3 m, suy luận)</text></g>
+  <g id="lStake"><rect x="596" y="538" width="256" height="44" fill="#f4ebda" stroke="#2a2620" stroke-width="1.2"/><text x="604" y="557" font-family="BVP" font-weight="700" font-size="15" fill="#2a2620">cọc lim dài 2,6 – 2,8 m</text><text x="604" y="574" font-family="BVP" font-size="14" fill="#4a443a">phần nhọn 0,5 – 1 m (Yên Giang)</text></g>
+  <g id="lBed"><rect x="50" y="545" width="96" height="26" fill="#f4ebda" stroke="#2a2620" stroke-width="1.2"/><text x="58" y="563" font-family="BVP" font-weight="700" font-size="15" fill="#2a2620">đáy sông</text></g>
+  <g id="lW"><rect x="50" y="122" width="130" height="26" fill="#f4ebda" stroke="#2a2620" stroke-width="1.2"/><text x="58" y="140" font-family="BVP" font-weight="700" font-size="15" fill="#2a2620">mặt nước</text></g>
+</g>
+</svg>
+<div class="card" id="card"><span class="tag">GIẢ ĐỊNH CỦA MÌNH</span><br>Đỉnh cọc cao <b>1,95 m</b> trên đáy<br>Thuyền mớn <b>1,5 m</b><br>Nước sâu <b>3,9 m</b> lúc triều lên, hạ xuống <b>2,5 m</b><small>Đây là ví dụ để thấy cơ chế, không phải số đo của trận 1288.</small></div>
+<div class="state" id="stHi">Triều lên: thuyền lướt qua phía trên cọc</div>
+<div class="state" id="stLo">Triều xuống: đáy thuyền chạm đầu cọc, thuyền bị giữ lại</div>
+<div class="src">SƠ ĐỒ MINH HOẠ · số liệu ở khung bên phải là giả định do mình đặt · kích thước cọc: Đại Đoàn Kết 4/4/2019, Wikipedia VI (phép trừ 2,6–2,8 m trừ 0,5–1 m là phép tính của mình) · mớn nước 1,0–2,5 m là khoảng giả định trong nghiên cứu Ghềnh Cốc (mức B, chưa đọc bài gốc)</div>
+<div id="wipe"></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.appendChild(n);return n;}
+// pebbles (seeded)
+let seed=77;const rnd=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296;};
+const peb=document.querySelector('#peb');for(let i=0;i<60;i++){el('ellipse',{cx:46+rnd()*810,cy:536+rnd()*58,rx:2+rnd()*4,ry:1.5+rnd()*2.5},peb);}
+// waves: long sine path, shifted by tween; y follows water level
+const waves=document.querySelector('#waves');
+function wave(y,amp,off){let d=`M${-120+off} ${y}`;for(let i=0;i<24;i++)d+=` q20 ${-amp} 40 0 t40 0`;el('path',{d},waves);}
+wave(0,5,0);wave(14,4,-20);wave(30,3,-40);
+gsap.set('#ship',{svgOrigin:'0 0',x:80,y:257});gsap.set('#dimShip',{x:80,y:257,opacity:0});
+gsap.set('#waves',{y:257});
+gsap.set(['#stHi','#stLo','#hit','#splin'],{opacity:0});
+tl.fromTo('#wipe',{x:0},{x:-1320,duration:.45,ease:'power3.inOut'},0);
+tl.fromTo(['#stake','#dimS','#lS','#lStake','#lBed'],{opacity:0},{opacity:1,duration:.4,stagger:.1},.7);
+tl.fromTo('#lW',{opacity:0},{opacity:1,duration:.4},1.6);
+tl.to('#dimShip',{opacity:1,duration:.4},4.6);
+tl.fromTo('#card',{x:30,opacity:0},{x:0,opacity:1,duration:.4,ease:'power2.out'},2.0);
+tl.to('#waves',{x:-80,duration:17,ease:'none'},0);
+tl.fromTo('#stHi',{x:30,opacity:0},{x:0,opacity:1,duration:.35,ease:'power2.out'},3.0);
+tl.fromTo('#ship',{x:80},{x:560,duration:3.2,ease:'power1.inOut'},3.0);
+tl.fromTo('#dimShip',{x:80},{x:560,duration:3.2,ease:'power1.inOut'},3.0);
+tl.to('#water',{attr:{y:355,height:245},duration:3,ease:'power1.inOut'},7.0);
+tl.to('#wline',{attr:{d:'M40 355 H862'},duration:3,ease:'power1.inOut'},7.0);
+tl.to('#waves',{y:355,duration:3,ease:'power1.inOut'},7.0);
+tl.to('#ship',{y:288.5,duration:1.1,ease:'power1.inOut'},7.0);
+tl.to('#dimShip',{y:288.5,duration:1.1,ease:'power1.inOut'},7.0);
+tl.to('#ship',{rotation:-6,x:548,duration:1.1,ease:'power2.out'},8.1);
+tl.to('#dimShip',{x:548,duration:1.1,ease:'power2.out'},8.1);
+tl.to('#stHi',{opacity:0,duration:.25},7.0);
+tl.fromTo('#stLo',{x:30,opacity:0},{x:0,opacity:1,duration:.35,ease:'power2.out'},7.4);
+tl.fromTo('#hit',{opacity:0,scale:.4,svgOrigin:'560 392'},{opacity:1,scale:1,duration:.4,ease:'back.out(2)',svgOrigin:'560 392'},8.0);
+tl.fromTo('#splin',{opacity:0},{opacity:1,duration:.3},8.3);
+window.__timelines=window.__timelines||{};window.__timelines['s3']=tl;
+</script>
+</template>

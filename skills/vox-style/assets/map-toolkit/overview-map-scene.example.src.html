@@ -1,0 +1,137 @@
+<template>
+<style>
+@font-face{font-family:'BVP';font-weight:400;src:url('assets/fonts/BeVietnamPro-Regular.ttf')}
+@font-face{font-family:'BVP';font-weight:500;src:url('assets/fonts/BeVietnamPro-Medium.ttf')}
+@font-face{font-family:'BVP';font-weight:700;src:url('assets/fonts/BeVietnamPro-Bold.ttf')}
+@font-face{font-family:'PF';font-weight:400 900;src:url('assets/fonts/PlayfairDisplay[wght].ttf')}
+@font-face{font-family:'OS';font-weight:200 700;src:url('assets/fonts/Oswald[wght].ttf')}
+*{box-sizing:border-box}body{margin:0;background:#ded1ba;font-family:'BVP',Arial,sans-serif}
+#root{position:relative;width:1280px;height:720px;overflow:hidden;color:#2a2620;background:#ded1ba url('assets/paper.png') center/cover}
+.abs{position:absolute}
+.step{position:absolute;left:44px;bottom:62px;width:640px;background:#f4ebda;padding:11px 18px 11px 20px;font-size:20px;line-height:1.35;font-weight:500;border-left:7px solid #a93c32;filter:drop-shadow(4px 6px 6px #0005);z-index:6}
+.step b{font-family:'OS',sans-serif;letter-spacing:2px;color:#8f2a22;margin-right:6px}
+.src{position:absolute;left:44px;bottom:14px;right:44px;font-size:15px;line-height:1.3;color:#2a2620;background:#f4ebdacc;padding:5px 12px;z-index:5}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 55%,#2a262055 100%);z-index:4;pointer-events:none}
+#wipe{position:absolute;left:0;top:0;width:1280px;height:720px;background:#e9dfca url('assets/paper.png') center/cover;z-index:50}
+</style>
+<div id="root" data-composition-id="s1" data-start="0" data-duration="15" data-width="1280" data-height="720" data-layout-allow-overlap>
+<svg id="svg" class="abs" style="left:0;top:0" width="1280" height="720" viewBox="0 0 1280 720">
+{{SYMBOLS}}
+<defs>
+  <path id="pVN" d="{{VNM}}"/><path id="pCHN" d="{{CHN}}"/><path id="pLAO" d="{{LAO}}"/>
+  <g id="landAll"><use href="#pVN"/><use href="#pCHN"/><use href="#pLAO"/></g>
+  <clipPath id="cVN"><use href="#pVN"/></clipPath>
+  <clipPath id="cFar"><use href="#pCHN"/><use href="#pLAO"/></clipPath>
+  <filter id="mottle" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".010 .014" numOctaves="4" seed="11"/><feColorMatrix type="matrix" values="0 0 0 0 .1  0 0 0 0 .05  0 0 0 0 .03  0 0 0 1.5 -.55"/></filter>
+  <filter id="drop" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="3" dy="5" stdDeviation="4" flood-color="#2a2620" flood-opacity=".45"/></filter>
+  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="7" stroke="#000" stroke-opacity=".16" stroke-width="1.6"/></pattern>
+</defs>
+<rect width="1280" height="720" fill="#e7dcc3"/>
+<g id="world">
+  <g id="grat" stroke="#b3a688" stroke-width=".8" stroke-dasharray="2 5" opacity=".7"></g>
+  <g id="ripples" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#landAll" stroke="#cdbf9f" stroke-width="46"/>
+    <use href="#landAll" stroke="#e7dcc3" stroke-width="38"/>
+    <use href="#landAll" stroke="#d3c6a6" stroke-width="29"/>
+    <use href="#landAll" stroke="#e7dcc3" stroke-width="22"/>
+    <use href="#landAll" stroke="#d9cdae" stroke-width="14"/>
+    <use href="#landAll" stroke="#e7dcc3" stroke-width="8"/>
+  </g>
+  <g id="land" filter="url(#drop)">
+    <use href="#pCHN" fill="#6b655a"/><use href="#pLAO" fill="#7a7467"/>
+    <use href="#pVN" fill="#8f2a22" id="vnFill"/>
+  </g>
+  <rect width="1280" height="720" fill="#000" filter="url(#mottle)" clip-path="url(#cFar)" opacity=".5"/>
+  <rect width="1280" height="720" filter="url(#mottle)" clip-path="url(#cVN)" opacity=".55"/>
+  <rect width="1280" height="720" fill="url(#hatch)" clip-path="url(#cVN)"/>
+  <use href="#pVN" fill="none" stroke="#f4ebda" stroke-width="1.8" stroke-opacity=".6" stroke-linejoin="round"/>
+  <g id="rivers" fill="none" stroke="#efcdb9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".9"><path d="{{HONG}}"/><path d="{{DA}}"/></g>
+  <text id="tViet" x="330" y="330" font-family="Playfair Display" font-weight="800" font-size="60" letter-spacing="20" fill="#f4ebda" opacity=".9" transform="rotate(-8 330 330)">ĐẠI VIỆT</text>
+  <text id="tNguyen" x="600" y="110" font-family="Playfair Display" font-weight="700" font-size="40" letter-spacing="14" fill="#d9ccb0" opacity=".85">ĐẠI NGUYÊN</text>
+  <text id="tSea" x="1010" y="610" font-family="Playfair Display" font-weight="500" font-size="30" letter-spacing="6" fill="#58666b" text-anchor="middle">Vịnh Bắc Bộ</text>
+  <g id="places"></g>
+  <path id="routeUnder" d="M585 410 C 610 418, 640 440, 668 452 S 705 478, 742 500" fill="none" stroke="#2a2620" stroke-opacity=".55" stroke-width="11" stroke-linecap="round"/>
+  <path id="route" d="M585 410 C 610 418, 640 440, 668 452 S 705 478, 742 500" fill="none" stroke="#f4ebda" stroke-width="6" stroke-linecap="round"/>
+  <g id="shipWrap"><use id="ship" href="#yuan"/></g>
+  <g id="ringBD"><circle cx="670" cy="455" r="22" fill="none" stroke="#f0c230" stroke-width="3.5"/><circle cx="670" cy="455" r="5" fill="#f0c230"/></g>
+  <g id="burstVD" transform="translate(821.5 419.6)">
+    <polygon points="0,-24 6,-9 22,-12 11,0 22,12 6,9 0,24 -6,9 -22,12 -11,0 -22,-12 -6,-9" fill="#f0c230" stroke="#2a2620" stroke-width="2"/>
+    <circle r="30" fill="none" stroke="#f0c230" stroke-width="3" id="ringVD"/>
+  </g>
+</g>
+<!-- fixed UI (not affected by camera) -->
+<g id="ui">
+  <rect x="40" y="34" width="118" height="54" fill="#a93c32"/><rect x="45" y="39" width="108" height="44" fill="none" stroke="#f4ebda" stroke-width="1.5" opacity=".7"/>
+  <text x="99" y="74" font-family="Playfair Display" font-weight="900" font-size="38" fill="#f4ebda" text-anchor="middle" style="font-variant-numeric:lining-nums">1288</text>
+  <g transform="translate(1176 612)" id="compass" opacity=".9">
+    <circle r="46" fill="#f4ebdacc" stroke="#2a2620" stroke-width="1.5"/><circle r="38" fill="none" stroke="#2a2620" stroke-width=".8"/>
+    <polygon points="0,-44 7,0 0,44 -7,0" fill="#2a2620"/><polygon points="-44,0 0,-7 44,0 0,7" fill="#8a7c63"/>
+    <polygon points="0,-44 7,0 -7,0" fill="#a93c32"/>
+    <text y="-52" font-family="Oswald" font-weight="600" font-size="16" text-anchor="middle" fill="#2a2620">B</text>
+  </g>
+</g>
+</svg>
+<div id="vig"></div>
+<div class="step" id="st1"><b>CUỐI 1/1288</b> Đoàn thuyền chở lương bị phục kích ở Vân Đồn</div>
+<div class="step" id="st2"><b>27/2</b> Thuỷ binh Ô Mã Nhi, Phàn Tiếp được lệnh đi trước</div>
+<div class="step" id="st3"><b>9/4/1288</b> Đoàn thuyền tiến vào sông Bạch Đằng</div>
+<div class="src">Sơ đồ minh hoạ, không theo tỉ lệ · đường bờ và biên giới theo bản đồ hiện đại (Natural Earth, phạm vi công cộng) · địa danh chỉ tương đối · Nguồn sự kiện: Nguyên sử, An Nam chí lược (qua Znews 29/12/2019)</div>
+<div id="wipe"></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+const NS='http://www.w3.org/2000/svg';
+const M={{META}},P={{PLACES}};
+function el(tag,attrs,parent){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.appendChild(n);return n;}
+// graticule
+const grat=document.querySelector('#grat');
+for(let lon=104;lon<=109.4;lon+=.5){const x=(lon-M.LON0)*M.COS*M.K;el('line',{x1:x,y1:0,x2:x,y2:720},grat);}
+for(let lat=19.5;lat<=22.75;lat+=.5){const y=(M.LAT1-lat)*M.K;el('line',{x1:0,y1:y,x2:1280,y2:y},grat);}
+// place markers
+const placesG=document.querySelector('#places');
+function place(key,label,dx,dy){const p=P[key],g=el('g',{id:'pl-'+key.replace(' ','')},placesG);
+  el('circle',{cx:p[0],cy:p[1],r:6,fill:'#f4ebda',stroke:'#2a2620','stroke-width':2},g);
+  const w=label.length*10.2+18;
+  el('rect',{x:p[0]+dx,y:p[1]+dy,width:w,height:27,fill:'#f0c230',stroke:'#2a2620','stroke-width':1.2},g);
+  const t=el('text',{x:p[0]+dx+9,y:p[1]+dy+19.5,'font-family':'BVP','font-weight':'700','font-size':16,fill:'#2a2620'},g);t.textContent=label;return g;}
+const gTL=place('Thang Long','Thăng Long',12,-36),gLS=place('Lang Son','Lạng Sơn',12,-36),gVD=place('Van Don','Vân Đồn',26,-40),gBD=place('Bach Dang','Cửa sông Bạch Đằng',-170,32);
+function pathKF(path,ease,dur,N){N=N||40;const L=path.getTotalLength(),e=gsap.parseEase(ease),kf=[];
+ for(let k=1;k<=N;k++){const f=e(k/N),p=path.getPointAtLength(f*L);kf.push({x:p.x,y:p.y,duration:dur/N,ease:'none'});}return kf;}
+const route=document.querySelector('#route'),under=document.querySelector('#routeUnder'),len=route.getTotalLength();
+route.setAttribute('stroke-dasharray',len);route.setAttribute('stroke-dashoffset',len);
+under.setAttribute('stroke-dasharray',len);under.setAttribute('stroke-dashoffset',len);
+const p0=route.getPointAtLength(0);
+gsap.set('#ship',{svgOrigin:'0 0',scale:.34,transformOrigin:'0 0'});
+gsap.set('#shipWrap',{x:p0.x,y:p0.y,opacity:0});
+gsap.set('#world',{svgOrigin:'700 465'});
+gsap.set(['#ringBD','#burstVD','#st1','#st2','#st3',gBD,gVD],{opacity:0});
+
+tl.fromTo('#wipe',{x:0},{x:-1320,duration:.45,ease:'power3.inOut'},0);
+tl.fromTo(['#land','#ripples','#grat'],{opacity:0},{opacity:1,duration:.7,stagger:.1},.3);
+tl.fromTo(['#tViet','#tNguyen','#tSea'],{opacity:0},{opacity:.9,duration:.6,stagger:.15},1.0);
+tl.fromTo(['#pl-ThangLong','#pl-LangSon'],{opacity:0,y:6},{opacity:1,y:0,duration:.35,stagger:.12},1.5);
+// step 1
+tl.fromTo('#st1',{x:-30,opacity:0},{x:0,opacity:1,duration:.35,ease:'power2.out'},2.2);
+tl.fromTo('#burstVD',{opacity:0,scale:.2,transformOrigin:'0 0'},{opacity:1,scale:1,duration:.45,ease:'back.out(2.2)'},2.4);
+tl.fromTo(gVD,{opacity:0,y:6},{opacity:1,y:0,duration:.3},2.8);
+tl.to('#st1',{opacity:0,duration:.25},5.4);
+// step 2
+tl.fromTo('#st2',{x:-30,opacity:0},{x:0,opacity:1,duration:.35,ease:'power2.out'},5.7);
+tl.to('#tViet',{opacity:.35,duration:.5},5.9);
+tl.to('#st2',{opacity:0,duration:.25},8.5);
+// step 3: camera to estuary + route
+tl.fromTo('#st3',{x:-30,opacity:0},{x:0,opacity:1,duration:.35,ease:'power2.out'},8.8);
+tl.to('#world',{scale:2.3,x:-60,y:-85,duration:1.8,ease:'power2.inOut'},8.8);
+tl.to(['#tViet','#tNguyen','#tSea','#pl-ThangLong','#pl-LangSon'],{opacity:0,duration:.6},8.9);
+tl.to(gVD,{scale:.5,svgOrigin:P['Van Don'][0]+' '+P['Van Don'][1],duration:1.2,ease:'power2.inOut'},9.0);
+tl.to(gBD,{scale:.5,svgOrigin:P['Bach Dang'][0]+' '+P['Bach Dang'][1],duration:1.2,ease:'power2.inOut'},9.0);
+tl.to('#shipWrap',{opacity:1,duration:.2},10.7);
+tl.to('#route',{strokeDashoffset:0,duration:2.4,ease:'power1.inOut'},10.7);
+tl.to('#routeUnder',{strokeDashoffset:0,duration:2.4,ease:'power1.inOut'},10.7);
+tl.to('#shipWrap',{keyframes:pathKF(route,'power1.inOut',2.4)},10.7);
+tl.fromTo('#ringBD',{opacity:0,scale:.1,transformOrigin:'670px 455px'},{opacity:1,scale:.5,duration:.4,ease:'back.out(2)'},11.6);
+tl.to('#burstVD',{scale:.5,transformOrigin:'0 0',duration:1.2,ease:'power2.inOut'},9.0);
+tl.fromTo(gBD,{opacity:0,y:6},{opacity:1,y:0,duration:.3},12.0);
+window.__timelines=window.__timelines||{};window.__timelines['s1']=tl;
+</script>
+</template>
