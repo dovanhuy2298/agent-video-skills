@@ -65,6 +65,17 @@ Pick only what fits. Each question has a default (D) the user can accept with "o
 - Text: caption and title font and size, thumbnail title style.
 - Engine is shared: ask whether to customize the shared engine (affects other videos) or an isolated copy.
 
+## E3. short-toon specific
+
+- Series and narrator: keep first-person storytime ("tôi kể chuyện") / another format (dialogue, phone chat, list or comparison, pet gag).
+- Characters: keep the doll and animal presets / change outfits, hair, colors / a recurring cast for the series.
+- Backgrounds and widgets: which are missing (hallway, kitchen... exist; what else)?
+- Voice: keep the single VieNeu voice with pitch variation per character / bring my own recordings.
+- Captions: size, position, color per voice; keep the Shorts safe zone.
+- Length and pacing: 15-35 s, 5-7 lines, 55-75 words (D) / shorter / longer.
+- Funnel: how each short points to the long video (description link, pinned comment).
+- Engine is shared with other projects: customize the shared engine or an isolated copy?
+
 ## F. Workflow and rules (all skills)
 
 - Approval gates: keep all / skip some (which?) / add one (where?).

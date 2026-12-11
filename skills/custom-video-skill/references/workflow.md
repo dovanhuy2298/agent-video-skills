@@ -15,7 +15,7 @@ It lists the three base skills and any forks (folders that contain `CUSTOMIZATIO
 
 Ask (one message):
 
-> Which skill do you want to customize?  1) what-if-toon (animated "what if" stories)  2) map-3d-history (3D-style history maps)  3) vox-style (documentary explainer)  4) pixel-video (8-bit pixel art + chiptune)
+> Which skill do you want to customize?  1) what-if-toon (animated "what if" stories)  2) map-3d-history (3D-style history maps)  3) vox-style (documentary explainer)  4) pixel-video (8-bit pixel art + chiptune)  5) short-toon (vertical 2D cut-out Shorts)
 > How should I save the changes?  A) New personal copy, safe from updates (recommended)  B) Continue an existing copy: <list forks>  C) Edit the original in place (I'll back it up first)
 
 Modes:

@@ -1,0 +1,569 @@
+{
+ "title": "Tôi nhắn nhầm vào nhóm lớp",
+ "badge": "TÍ KỂ CHUYỆN · TẬP 1",
+ "speed": 1.1,
+ "voices": {
+  "ti": {
+   "pitch": 1.0
+  }
+ },
+ "music": {
+  "mood": "cheery"
+ },
+ "lines": [
+  {
+   "text": "Tôi định nhắn nhớ cậu quá cho crush.",
+   "voice": "ti"
+  },
+  {
+   "text": "Gửi xong mới thấy: nhóm lớp, bốn mươi người.",
+   "voice": "ti"
+  },
+  {
+   "text": "Tôi bấm thu hồi. Muộn rồi, ba mươi chín người đã xem.",
+   "voice": "ti"
+  },
+  {
+   "text": "Cả nhóm im lặng. Rồi tim, tim, tim, nhảy liên tục.",
+   "voice": "ti"
+  },
+  {
+   "text": "Người thả tim đầu tiên là crush. Người thả tim cuối cùng là thầy chủ nhiệm.",
+   "voice": "ti"
+  },
+  {
+   "text": "Hôm sau thầy gặp tôi, gật đầu: Thầy cũng nhớ em.",
+   "voice": "ti",
+   "caption_y": 290
+  }
+ ],
+ "bg": [
+  {
+   "at": 0,
+   "type": "hearts"
+  },
+  {
+   "at": 5,
+   "type": "hallway"
+  }
+ ],
+ "shakes": [
+  {
+   "at": 1.0,
+   "dur": 0.3,
+   "amp": 5
+  }
+ ],
+ "actors": [
+  {
+   "id": "ti",
+   "look": "ti",
+   "voice": "ti",
+   "x": 360,
+   "y": 1215,
+   "s": 0.74,
+   "pop": false,
+   "track": [
+    {
+     "at": 0,
+     "mood": "happy"
+    },
+    {
+     "at": 0.86,
+     "mood": "shock",
+     "shake": 0.0
+    },
+    {
+     "at": 1.0,
+     "mood": "shock",
+     "shake": 0.6
+    },
+    {
+     "at": 1.3,
+     "shake": 0.12
+    },
+    {
+     "at": 2.0,
+     "mood": "panic",
+     "shake": 0.5
+    },
+    {
+     "at": 3.0,
+     "mood": "deadpan",
+     "shake": 0.12
+    },
+    {
+     "at": 3.4,
+     "mood": "shock"
+    },
+    {
+     "at": 4.0,
+     "mood": "shock",
+     "shake": 0.1
+    },
+    {
+     "at": 4.3,
+     "mood": "panic"
+    },
+    {
+     "at": 4.7,
+     "mood": "jaw",
+     "shake": 0.4
+    },
+    {
+     "at": 5.0,
+     "mood": "panic",
+     "x": 170,
+     "y": 1150,
+     "s": 0.95,
+     "shake": 0.0
+    },
+    {
+     "at": 5.3,
+     "mood": "deadpan"
+    }
+   ]
+  },
+  {
+   "id": "crush",
+   "look": "crush",
+   "x": 110,
+   "y": 1215,
+   "s": 0.52,
+   "from": 4.0,
+   "to": 5.0,
+   "track": [
+    {
+     "at": 4.0,
+     "mood": "happy"
+    }
+   ]
+  },
+  {
+   "id": "thay",
+   "look": "thay",
+   "x": 610,
+   "y": 1215,
+   "s": 0.52,
+   "from": 4.7,
+   "track": [
+    {
+     "at": 4.7,
+     "mood": "happy"
+    },
+    {
+     "at": 5.0,
+     "x": 560,
+     "y": 1150,
+     "s": 0.95
+    }
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "type": "phone",
+   "from": 0,
+   "to": 1.3,
+   "title": "Crush",
+   "sub": "vừa mới truy cập",
+   "avatar": "crush",
+   "col": [
+    255,
+    190,
+    210
+   ],
+   "messages": [
+    {
+     "text": "Ngủ chưa?",
+     "side": "them",
+     "at": 0,
+     "w": 150
+    },
+    {
+     "text": "nhớ cậu quá",
+     "side": "me",
+     "at": 0.88,
+     "w": 220
+    }
+   ],
+   "typing": {
+    "text": "nhớ cậu quá",
+    "at": 0.1,
+    "until": 0.86
+   }
+  },
+  {
+   "type": "hearts",
+   "from": 0.2,
+   "to": 1.0,
+   "at": 0.2,
+   "n": 5,
+   "base_y": 560
+  },
+  {
+   "ref": "grp",
+   "from": 1.3,
+   "to": 5.0
+  },
+  {
+   "type": "ring",
+   "from": 1.3,
+   "to": 2.0,
+   "x": 350,
+   "y": 212,
+   "rx": 150,
+   "ry": 40
+  },
+  {
+   "type": "stamp",
+   "from": 1.3,
+   "to": 2.0,
+   "at": 1.3,
+   "text": "40 NGƯỜI!",
+   "x": 360,
+   "y": 620,
+   "size": 56
+  },
+  {
+   "type": "card",
+   "from": 2.2,
+   "to": 2.62,
+   "at": 2.2,
+   "box": [
+    250,
+    550,
+    460,
+    710
+   ],
+   "lines": [
+    {
+     "text": "Trả lời"
+    },
+    {
+     "text": "Chuyển tiếp"
+    },
+    {
+     "text": "Thu hồi",
+     "color": [
+      230,
+      60,
+      70
+     ]
+    }
+   ],
+   "gap": 50
+  },
+  {
+   "type": "card",
+   "from": 2.62,
+   "to": 3.0,
+   "at": 2.62,
+   "box": [
+    160,
+    616,
+    560,
+    684
+   ],
+   "fill": [
+    200,
+    50,
+    60
+   ],
+   "ow": 4,
+   "lines": [
+    {
+     "text": "Quá muộn để thu hồi",
+     "color": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "from": 3.0,
+   "to": 3.4,
+   "at": 3.0,
+   "text": "…",
+   "x": 360,
+   "y": 650,
+   "size": 60,
+   "color": [
+    130,
+    135,
+    150
+   ]
+  },
+  {
+   "type": "card",
+   "from": 3.4,
+   "to": 4.0,
+   "at": 3.4,
+   "box": [
+    440,
+    542,
+    560,
+    586
+   ],
+   "ow": 3,
+   "rad": 22
+  },
+  {
+   "type": "counter",
+   "from": 3.4,
+   "to": 4.0,
+   "x": 530,
+   "y": 544,
+   "icon": "heart",
+   "at": 3.4,
+   "until": 4.0,
+   "size": 26
+  },
+  {
+   "type": "hearts",
+   "from": 3.4,
+   "to": 4.0,
+   "at": 3.4,
+   "n": 16,
+   "base_y": 700
+  },
+  {
+   "type": "rows",
+   "from": 4.0,
+   "to": 5.0,
+   "z": 1,
+   "title": "Đã thả tim (40)",
+   "items": [
+    {
+     "name": "Crush",
+     "avatar": "crush",
+     "col": [
+      255,
+      190,
+      210
+     ],
+     "at": 4.0,
+     "hot": true,
+     "fill": [
+      255,
+      240,
+      245
+     ],
+     "tag": {
+      "text": "đầu tiên",
+      "color": [
+       255,
+       90,
+       120
+      ]
+     }
+    },
+    {
+     "name": "Lan",
+     "at": 4.3
+    },
+    {
+     "name": "Nam",
+     "at": 4.38
+    },
+    {
+     "name": "Minh",
+     "at": 4.46
+    },
+    {
+     "name": "Hà",
+     "at": 4.52
+    },
+    {
+     "name": "Thầy chủ nhiệm",
+     "avatar": "thay",
+     "at": 4.7,
+     "hot": true,
+     "fill": [
+      255,
+      250,
+      220
+     ],
+     "ring": 4.7,
+     "tag": {
+      "text": "cuối cùng",
+      "color": [
+       230,
+       60,
+       70
+      ],
+      "dx": 40,
+      "dy": 20
+     }
+    }
+   ]
+  },
+  {
+   "type": "shape",
+   "from": 4.0,
+   "to": 5.0,
+   "kind": "heart",
+   "x": 110,
+   "y": 1012,
+   "s": 0.9,
+   "fill": [
+    255,
+    105,
+    140
+   ],
+   "z": 11
+  },
+  {
+   "type": "bubble",
+   "from": 5.3,
+   "to": 6,
+   "at": 5.3,
+   "text": "Thầy cũng nhớ em.",
+   "x": 430,
+   "y": 560,
+   "w": 400,
+   "h": 110,
+   "tail": [
+    570,
+    700
+   ],
+   "z": 5
+  },
+  {
+   "type": "hearts",
+   "from": 5.3,
+   "to": 6,
+   "at": 5.3,
+   "n": 8,
+   "base_y": 700
+  },
+  {
+   "type": "flash",
+   "at": 5.0,
+   "from": 5.0,
+   "to": 6
+  }
+ ],
+ "sfx": [
+  {
+   "kind": "send",
+   "at": 0.0
+  },
+  {
+   "kind": "typing",
+   "at": 0.07,
+   "n": 10
+  },
+  {
+   "kind": "send",
+   "at": 0.88
+  },
+  {
+   "kind": "shock",
+   "at": 1.0
+  },
+  {
+   "kind": "count",
+   "at": 2.03,
+   "n": 14
+  },
+  {
+   "kind": "error",
+   "at": 2.62
+  },
+  {
+   "kind": "tension",
+   "at": 3.03,
+   "n": 4
+  },
+  {
+   "kind": "burst",
+   "at": 3.4,
+   "n": 22
+  },
+  {
+   "kind": "sweep",
+   "at": 4.02,
+   "f0": 700,
+   "f1": 300,
+   "d": 0.2,
+   "g": 0.3
+  },
+  {
+   "kind": "melody",
+   "at": 4.3,
+   "notes": [
+    660,
+    750,
+    840,
+    930
+   ],
+   "step": 0.25,
+   "dur": 0.12,
+   "g": 0.2
+  },
+  {
+   "kind": "dun",
+   "at": 4.7
+  },
+  {
+   "kind": "sweep",
+   "at": 5.3,
+   "f0": 900,
+   "f1": 1500,
+   "d": 0.25,
+   "g": 0.3
+  },
+  {
+   "kind": "sad",
+   "at": 5.7
+  }
+ ],
+ "defs": {
+  "grp": {
+   "type": "phone",
+   "title": "12A3 - Lớp mình",
+   "sub": "40 thành viên",
+   "avatar": "group",
+   "col": [
+    255,
+    200,
+    120
+   ],
+   "messages": [
+    {
+     "text": "Mai có kiểm tra Toán không mn?",
+     "side": "them",
+     "name": "Nam",
+     "size": 22,
+     "w": 330,
+     "at": 0
+    },
+    {
+     "text": "Có đó",
+     "side": "them",
+     "name": "Lan",
+     "at": 0,
+     "w": 110
+    },
+    {
+     "text": "nhớ cậu quá",
+     "side": "me",
+     "at": 0,
+     "w": 220
+    }
+   ],
+   "seen": {
+    "at": 2.0,
+    "until": 2.85,
+    "n": 39
+   }
+  }
+ },
+ "caption": {
+  "y": 866
+ }
+}

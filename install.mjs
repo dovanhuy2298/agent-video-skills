@@ -6,7 +6,7 @@
 //
 // Project install (default): copies into <target>/<tool skills dir>, target defaults to the current dir.
 // --global: copies into the tool's user-level skills dir, so every project sees the skills.
-// --engine: copy the pixel-video engine (lib/pixel, tools/pixel-video.py) into <target>; automatic for project installs of pixel-video.
+// --engine: copy the engines of pixel-video / short-toon (lib/, tools/) into <target>; automatic for project installs.
 // --docker: also copies docker-compose.yml + docker/ (local narration) into <target>.
 // Paths inside the skill docs ("skills/<name>/...") are rewritten to the real install location.
 
@@ -66,18 +66,23 @@ for (const s of want) {
   walk(d).forEach(rewrite);
 }
 
-// pixel-video runs on an engine that lives in the working project: lib/pixel + tools/pixel-video.py
-if (flag("--engine") || (want.includes("pixel-video") && !global)) {
-  const eng = [["lib/pixel", "lib/pixel"], ["tools/pixel-video.py", "tools/pixel-video.py"]];
-  for (const [from, to] of eng) {
-    const d = path.join(target, to);
+// pixel-video and short-toon run on engines that live in the working project (not inside the skill folder).
+// short-toon also reads the font from lib/pixel/fonts, so it needs lib/pixel too.
+const ENGINES = {
+  "pixel-video": ["lib/pixel", "tools/pixel-video.py"],
+  "short-toon": ["lib/toon", "lib/pixel", "tools/toon-video.py"],
+};
+const needEngine = Object.keys(ENGINES).filter((k) => want.includes(k));
+if (needEngine.length && (flag("--engine") || !global)) {
+  for (const f of new Set(needEngine.flatMap((k) => ENGINES[k]))) {
+    const d = path.join(target, f);
     if (existsSync(d)) { console.log("Engine file already exists, left untouched:", d); continue; }
     mkdirSync(path.dirname(d), { recursive: true });
-    cpSync(path.join(here, from), d, { recursive: true });
+    cpSync(path.join(here, f), d, { recursive: true });
   }
-  console.log("pixel-video engine ready in", target, "(needs: pip install numpy pillow, and ffmpeg)");
-} else if (want.includes("pixel-video")) {
-  console.log("pixel-video needs lib/pixel + tools/pixel-video.py in the project where you make videos. Run: node install.mjs --tool " + tool + " --skills pixel-video --engine --target <project>");
+  console.log("Engine ready in", target, "(needs: pip install numpy pillow, and ffmpeg)");
+} else if (needEngine.length) {
+  console.log(needEngine.join(", ") + " need their engine (lib/ + tools/) in the project where you make videos. Run: node install.mjs --tool " + tool + " --skills " + needEngine.join(",") + " --engine --target <project>");
 }
 
 if (flag("--docker")) {

@@ -1,6 +1,6 @@
 ---
 name: custom-video-skill
-description: Guided customization of the video skills in this set (what-if-toon, map-3d-history, vox-style, pixel-video). The agent asks which skill the user wants to change, interviews them with short Q&A about what to change (voice and language, visual style, fonts and colors, characters, scenes, map look, script length and tone, thumbnail, workflow gates), maps each answer to the exact files, shows a change plan, applies it to a personal copy (fork) so upstream updates never overwrite it, then verifies with a short preview. Use when the user says "custom skill", "customize the video skill", "change the style/voice/font of my video skill", "make this skill work my way", "/custom-video-skill", or asks to adapt, tweak, rebrand or localize what-if-toon, map-3d-history, vox-style or pixel-video. Not for making a video (use the video skill itself).
+description: Guided customization of the video skills in this set (what-if-toon, map-3d-history, vox-style, pixel-video, short-toon). The agent asks which skill the user wants to change, interviews them with short Q&A about what to change (voice and language, visual style, fonts and colors, characters, scenes, map look, script length and tone, thumbnail, workflow gates), maps each answer to the exact files, shows a change plan, applies it to a personal copy (fork) so upstream updates never overwrite it, then verifies with a short preview. Use when the user says "custom skill", "customize the video skill", "change the style/voice/font of my video skill", "make this skill work my way", "/custom-video-skill", or asks to adapt, tweak, rebrand or localize what-if-toon, map-3d-history, vox-style, pixel-video or short-toon. Not for making a video (use the video skill itself).
 ---
 
 # Custom Video Skill
@@ -32,6 +32,7 @@ Details, scripts and question templates are in [references/workflow.md](referenc
    - [catalog-map-3d-history.md](references/catalog-map-3d-history.md)
    - [catalog-vox-style.md](references/catalog-vox-style.md)
    - [catalog-pixel-video.md](references/catalog-pixel-video.md)
+   - [catalog-short-toon.md](references/catalog-short-toon.md)
    Anything not in a catalog: read the skill's `SKILL.md` and references, find the file that owns the behavior, then say plainly if it needs new code.
 5. **Plan, get approval, apply** (small edits first, one area at a time).
 6. **Verify** with a short preview and the skill's checks, show the result to the user, iterate.

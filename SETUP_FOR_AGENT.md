@@ -1,6 +1,6 @@
 # Setup instructions for an AI agent
 
-You are setting up this repo so the user can make videos with its skills in `skills/`: `what-if-toon`, `map-3d-history`, `vox-style`, `pixel-video`, plus `custom-video-skill` (helps the user customize the other three; install it too). Works for Claude Code, Codex, OpenCode and Antigravity. Run the steps in order. Do not ask questions unless a step says so. Report a short summary at the end.
+You are setting up this repo so the user can make videos with its skills in `skills/`: `what-if-toon`, `map-3d-history`, `vox-style`, `pixel-video`, `short-toon`, plus `custom-video-skill` (helps the user customize the other three; install it too). Works for Claude Code, Codex, OpenCode and Antigravity. Run the steps in order. Do not ask questions unless a step says so. Report a short summary at the end.
 
 ## 1. Check prerequisites
 
@@ -11,7 +11,7 @@ node -v          # need >= 20
 npm -v
 ffmpeg -version
 python --version # need >= 3.10 (python3 on macOS/Linux)
-python -c "import numpy, PIL"  # needed by pixel-video; if it fails: pip install numpy pillow
+python -c "import numpy, PIL"  # needed by pixel-video and short-toon; if it fails: pip install numpy pillow
 docker --version # optional, only for local narration
 nvidia-smi       # optional, GPU for local TTS
 ```
@@ -55,7 +55,7 @@ rm -rf _smoke
 
 `check` should pass. If `npm install` fails, fix the cause (network, Node version) and retry once.
 
-## 3b. Verify pixel-video (if installed)
+## 3b. Verify pixel-video and short-toon (if installed)
 
 From the project directory (the installer copies `lib/pixel` and `tools/pixel-video.py` there for project installs; for global installs add `--engine` once):
 
@@ -63,7 +63,11 @@ From the project directory (the installer copies `lib/pixel` and `tools/pixel-vi
 python tools/pixel-video.py check lib/pixel/examples/desert-walk.json
 ```
 
-It should report no errors. Do not render a full video.
+```bash
+python tools/toon-video.py check lib/toon/examples/chat-nham-nhom
+```
+
+Each should report no errors. `short-toon` voice needs Docker (step 4); without it only `--fake` drafts work. Do not render a full video.
 
 ## 4. Narration (only if Docker and an NVIDIA GPU exist)
 

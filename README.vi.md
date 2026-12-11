@@ -2,13 +2,14 @@
 
 [English](README.md) | **Tiếng Việt**
 
-Bốn skill làm video (cùng một skill để tuỳ biến chúng) giúp biến một ý tưởng thành video YouTube hoàn chỉnh (MP4), dựng bằng [HyperFrames](https://www.npmjs.com/package/hyperframes). Dùng được với **Claude Code, Codex, OpenCode, Antigravity**, vì cả bốn đều đọc skill dạng thư mục có `SKILL.md`. Skill viết bằng tiếng Việt và giọng đọc mặc định là tiếng Việt. Quy trình dùng được cho mọi chủ đề.
+Năm skill làm video (cùng một skill để tuỳ biến chúng) giúp biến một ý tưởng thành video YouTube hoàn chỉnh (MP4), dựng bằng [HyperFrames](https://www.npmjs.com/package/hyperframes). Dùng được với **Claude Code, Codex, OpenCode, Antigravity**, vì cả bốn đều đọc skill dạng thư mục có `SKILL.md`. Skill viết bằng tiếng Việt và giọng đọc mặc định là tiếng Việt. Quy trình dùng được cho mọi chủ đề.
 
 | Skill | Làm ra gì | Phong cách |
 |---|---|---|
 | [`what-if-toon`](skills/what-if-toon) | Video hoạt hình "Nếu... thì sao?" có kiến thức sinh tồn/thực tế thật: kịch bản nhiều phần, giọng đọc, phụ đề, thumbnail | Nhân vật vẽ nguệch đi lại và làm việc trong cảnh 3D ban đêm |
 | [`map-3d-history`](skills/map-3d-history) | Video bản đồ lịch sử/chiến dịch trên địa hình thật | Bản đồ nổi khối relief 2.5D, camera nghiêng, tuyến hành quân phát sáng, cờ, số liệu lớn |
 | [`pixel-video`](skills/pixel-video) | Video pixel art 8-bit kèm nhạc chiptune: cảnh, nhân vật và nhạc mô tả trong một file JSON, vẽ bằng engine dùng chung | Pixel art cổ điển, phóng lên 1080p |
+| [`short-toon`](skills/short-toon) | YouTube Shorts dọc 9:16: nhân vật 2D cut-out, truyện kể ngôi thứ nhất có twist, cảnh chat và hội thoại, giọng tổng hợp, nhạc và SFX, từ một file JSON | Búp bê và thú cắt giấy phẳng, phụ đề to |
 | [`vox-style`](skills/vox-style) | Video tài liệu giải thích có bản đồ, tài liệu highlight, ảnh cắt collage | Chất liệu giấy, ảnh cắt, typography, kèm quy trình hoàn thiện âm thanh |
 
 
@@ -18,6 +19,7 @@ Bốn skill làm video (cùng một skill để tuỳ biến chúng) giúp biế
 |---|---|
 | ![what-if-toon preview](docs/media/what-if-toon.webp)<br>`what-if-toon` · [▶ xem có tiếng](docs/media/what-if-toon.mp4) | ![map-3d-history preview](docs/media/map-3d-history.webp)<br>`map-3d-history` · [▶ xem có tiếng](docs/media/map-3d-history.mp4) |
 | ![pixel-video preview](docs/media/pixel-video.webp)<br>`pixel-video` · [▶ xem có tiếng](docs/media/pixel-video.mp4) | ![vox-style preview](docs/media/vox-style.webp)<br>`vox-style` · [▶ xem có tiếng](docs/media/vox-style.mp4) |
+| ![short-toon preview](docs/media/short-toon.webp)<br>`short-toon` · [▶ xem có tiếng](docs/media/short-toon.mp4) | |
 
 Các đoạn ngắn render từ project mẫu của từng skill (khoảng 8 giây, không có giọng đọc), không phải video hoàn chỉnh. Tiếng là giọng tiếng Việt tổng hợp (VieNeu-TTS, chạy bằng container `tts-local`) và nhạc chiptune của pixel-video, đều do máy tạo, không dùng âm thanh của bên thứ ba.
 
@@ -27,7 +29,7 @@ Skill thứ tư, [`custom-video-skill`](skills/custom-video-skill), giúp bạn 
 
 ## Cài đặt nhanh
 
-Yêu cầu: Node.js 20+, ffmpeg, Chrome/Chromium (HyperFrames dùng để render), Python 3.10+ (`pip install numpy pillow` cho `pixel-video`). Docker kèm card NVIDIA chỉ cần nếu muốn tạo giọng đọc ngay trên máy.
+Yêu cầu: Node.js 20+, ffmpeg, Chrome/Chromium (HyperFrames dùng để render), Python 3.10+ (`pip install numpy pillow` cho `pixel-video` và `short-toon`). Docker kèm card NVIDIA chỉ cần nếu muốn tạo giọng đọc ngay trên máy.
 
 ```bash
 git clone <repo-url> agent-video-skills
@@ -50,7 +52,7 @@ Ghi chú: OpenCode còn đọc `skills/` và `.agents/skills/`. Nếu bạn dùn
 
 Tuỳ chọn: `--skills what-if-toon,vox-style` để chỉ cài một phần (`map-3d-history` luôn kéo theo `vox-style`), `--dry` để xem trước mà không ghi gì.
 
-`pixel-video` còn cần engine (`lib/pixel/` và `tools/pixel-video.py`) nằm trong project làm video. Cài theo project sẽ tự chép giúp (nếu `lib/pixel` đã có thì không ghi đè). Với cài `--global`, chạy một lần trong project: `node install.mjs --tool <tool> --skills pixel-video --engine`.
+`pixel-video` và `short-toon` còn cần engine nằm trong project làm video: `lib/pixel/` + `tools/pixel-video.py`, và `lib/toon/` + `tools/toon-video.py` (engine toon lấy font từ `lib/pixel/`). Cài theo project sẽ tự chép giúp, thư mục engine đã có thì không ghi đè. Với cài `--global`, chạy một lần trong project: `node install.mjs --tool <tool> --skills pixel-video,short-toon --engine`. Giọng tổng hợp của `short-toon` cần Docker (xem mục Giọng đọc); không có Docker vẫn làm được bản nháp không tiếng bằng `--fake`.
 
 ### Cài thủ công (không dùng script)
 

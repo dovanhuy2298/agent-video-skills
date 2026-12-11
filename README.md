@@ -2,7 +2,7 @@
 
 **English** | [Tiếng Việt](README.vi.md)
 
-Four video skills (plus one that customizes them) that turn an idea into a finished YouTube video (MP4), rendered with [HyperFrames](https://www.npmjs.com/package/hyperframes). They work with **Claude Code, Codex, OpenCode and Antigravity**, because all four read skills as folders containing a `SKILL.md`.
+Five video skills (plus one that customizes them) that turn an idea into a finished YouTube video (MP4), rendered with [HyperFrames](https://www.npmjs.com/package/hyperframes). They work with **Claude Code, Codex, OpenCode and Antigravity**, because all four read skills as folders containing a `SKILL.md`.
 
 > The skill instructions and the default narration are in **Vietnamese**. The workflows are topic-agnostic, and an English voice is supported (Kokoro). Your agent can follow the Vietnamese instructions, and you can talk to it in any language.
 
@@ -11,6 +11,7 @@ Four video skills (plus one that customizes them) that turn an idea into a finis
 | [`what-if-toon`](skills/what-if-toon) | "What if…?" animated stories with real survival or practical knowledge: full multi-part script, narration, subtitles, thumbnail | Doodle characters walking and working in a 3D night scene |
 | [`map-3d-history`](skills/map-3d-history) | History or campaign map videos on real terrain | Relief 2.5D map, tilted camera, glowing march routes, flags, big numbers |
 | [`pixel-video`](skills/pixel-video) | 8-bit pixel art videos with chiptune music: scenes, characters and a soundtrack described in one JSON spec, rendered by a shared engine | Retro pixel art, upscaled to 1080p |
+| [`short-toon`](skills/short-toon) | Vertical 9:16 YouTube Shorts: 2D cut-out characters, first-person stories with a twist, chat and dialogue scenes, synthetic voice, music and sound effects, from one JSON spec | Flat cut-out dolls and animals, big captions |
 | [`vox-style`](skills/vox-style) | Documentary explainers with maps, highlighted documents and collage | Paper texture, cut-out photos, typography, plus an audio finishing workflow |
 
 
@@ -20,6 +21,7 @@ Four video skills (plus one that customizes them) that turn an idea into a finis
 |---|---|
 | ![what-if-toon preview](docs/media/what-if-toon.webp)<br>`what-if-toon` · [▶ with sound](docs/media/what-if-toon.mp4) | ![map-3d-history preview](docs/media/map-3d-history.webp)<br>`map-3d-history` · [▶ with sound](docs/media/map-3d-history.mp4) |
 | ![pixel-video preview](docs/media/pixel-video.webp)<br>`pixel-video` · [▶ with sound](docs/media/pixel-video.mp4) | ![vox-style preview](docs/media/vox-style.webp)<br>`vox-style` · [▶ with sound](docs/media/vox-style.mp4) |
+| ![short-toon preview](docs/media/short-toon.webp)<br>`short-toon` · [▶ with sound](docs/media/short-toon.mp4) | |
 
 Short clips rendered from each skill's starter template (about 8 seconds, with no narration), not finished productions. The sound is a synthetic Vietnamese voice (VieNeu-TTS, made with the `tts-local` container) and the pixel-video chiptune music, both generated, with no third-party audio.
 
@@ -29,7 +31,7 @@ A fourth skill, [`custom-video-skill`](skills/custom-video-skill), helps you ada
 
 ## Quick install
 
-Requirements: Node.js 20+, ffmpeg, Chrome/Chromium (HyperFrames renders with it), Python 3.10+ (`pip install numpy pillow` for `pixel-video`). Docker with an NVIDIA GPU is only needed for local narration.
+Requirements: Node.js 20+, ffmpeg, Chrome/Chromium (HyperFrames renders with it), Python 3.10+ (`pip install numpy pillow` for `pixel-video` and `short-toon`). Docker with an NVIDIA GPU is only needed for local narration.
 
 ```bash
 git clone <repo-url> agent-video-skills
@@ -52,7 +54,7 @@ OpenCode also reads `skills/` and `.agents/skills/`. If you use several agents, 
 
 Options: `--skills what-if-toon,vox-style` installs a subset (`map-3d-history` always pulls in `vox-style`), `--dry` previews without writing anything.
 
-`pixel-video` also needs its engine (`lib/pixel/` and `tools/pixel-video.py`) in the project where you make videos. A project-level install copies it for you (an existing `lib/pixel` is never overwritten). For a `--global` install, run once in your project: `node install.mjs --tool <tool> --skills pixel-video --engine`.
+`pixel-video` and `short-toon` also need their engines in the project where you make videos: `lib/pixel/` + `tools/pixel-video.py`, and `lib/toon/` + `tools/toon-video.py` (the toon engine reads its font from `lib/pixel/`). A project-level install copies them for you; existing engine folders are never overwritten. For a `--global` install, run once in your project: `node install.mjs --tool <tool> --skills pixel-video,short-toon --engine`. The synthetic voice of `short-toon` needs Docker (see Narration); without it you can still build silent drafts with `--fake`.
 
 ### Manual install (no script)
 

@@ -1,0 +1,276 @@
+{
+ "title": "Mẹ gọi cả họ tên",
+ "badge": "TÍ KỂ CHUYỆN · TẬP 2",
+ "speed": 1.1,
+ "voices": {
+  "ti": {
+   "pitch": 1.0
+  },
+  "me": {
+   "pitch": 0.86,
+   "color": [
+    255,
+    226,
+    160
+   ]
+  }
+ },
+ "music": {
+  "mood": "cheery"
+ },
+ "caption": {
+  "y": 290
+ },
+ "lines": [
+  {
+   "text": "Mẹ tôi chỉ gọi cả họ tên khi tôi sắp gặp chuyện.",
+   "voice": "ti"
+  },
+  {
+   "text": "Nguyễn Văn Tí! Xuống đây ngay!",
+   "voice": "me"
+  },
+  {
+   "text": "Tôi bước xuống, tim đập thình thịch, nhớ lại tuần này mình làm sai gì.",
+   "voice": "ti"
+  },
+  {
+   "text": "Mẹ giơ ra một tờ giấy. Bài kiểm tra của tôi.",
+   "voice": "ti"
+  },
+  {
+   "text": "Con được mười điểm, sao không khoe mẹ?",
+   "voice": "me"
+  },
+  {
+   "text": "Hóa ra mẹ chỉ gọi cả họ tên khi quá tự hào.",
+   "voice": "ti"
+  }
+ ],
+ "bg": [
+  {
+   "at": 0,
+   "type": "room"
+  }
+ ],
+ "actors": [
+  {
+   "id": "ti",
+   "look": "ti",
+   "voice": "ti",
+   "x": 190,
+   "y": 1150,
+   "s": 0.95,
+   "pop": false,
+   "track": [
+    {
+     "at": 0,
+     "mood": "neutral"
+    },
+    {
+     "at": 1.0,
+     "mood": "shock"
+    },
+    {
+     "at": 2.0,
+     "mood": "panic",
+     "shake": 0.4
+    },
+    {
+     "at": 3.0,
+     "mood": "panic"
+    },
+    {
+     "at": 4.0,
+     "mood": "shock",
+     "shake": 0.0
+    },
+    {
+     "at": 5.0,
+     "mood": "happy"
+    }
+   ]
+  },
+  {
+   "id": "me",
+   "look": "me",
+   "voice": "me",
+   "x": 540,
+   "y": 1150,
+   "s": 0.95,
+   "from": 0.3,
+   "track": [
+    {
+     "at": 0.3,
+     "mood": "neutral"
+    },
+    {
+     "at": 1.0,
+     "mood": "angry"
+    },
+    {
+     "at": 2.0,
+     "mood": "angry"
+    },
+    {
+     "at": 3.0,
+     "mood": "neutral"
+    },
+    {
+     "at": 4.0,
+     "mood": "happy"
+    },
+    {
+     "at": 5.0,
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "type": "bubble",
+   "from": 1.05,
+   "to": 2.0,
+   "at": 1.05,
+   "text": "Nguyễn Văn Tí!!!",
+   "x": 470,
+   "y": 560,
+   "w": 420,
+   "h": 100,
+   "tail": [
+    540,
+    790
+   ],
+   "fill": [
+    255,
+    235,
+    235
+   ],
+   "color": [
+    200,
+    40,
+    50
+   ],
+   "size": 40,
+   "z": 5
+  },
+  {
+   "type": "shape",
+   "kind": "rect",
+   "from": 3.15,
+   "to": 5.9,
+   "at": 3.15,
+   "box": [
+    250,
+    640,
+    470,
+    800
+   ],
+   "fill": [
+    255,
+    255,
+    250
+   ],
+   "ow": 4,
+   "rad": 10,
+   "z": 3
+  },
+  {
+   "type": "text",
+   "from": 3.3,
+   "to": 5.9,
+   "at": 3.3,
+   "text": "KIỂM TRA TOÁN",
+   "x": 360,
+   "y": 655,
+   "size": 22,
+   "color": [
+    60,
+    60,
+    80
+   ],
+   "z": 4
+  },
+  {
+   "type": "stamp",
+   "from": 3.8,
+   "to": 5.9,
+   "at": 3.8,
+   "text": "10",
+   "x": 360,
+   "y": 700,
+   "size": 90,
+   "color": [
+    230,
+    50,
+    60
+   ],
+   "stroke": 6,
+   "z": 4
+  },
+  {
+   "type": "bubble",
+   "from": 4.05,
+   "to": 5.0,
+   "at": 4.05,
+   "text": "Con được mười điểm, sao không khoe mẹ?",
+   "x": 470,
+   "y": 560,
+   "w": 440,
+   "h": 130,
+   "tail": [
+    540,
+    790
+   ],
+   "size": 30,
+   "z": 5
+  },
+  {
+   "type": "hearts",
+   "from": 5.2,
+   "to": 6,
+   "at": 5.2,
+   "n": 10,
+   "base_y": 1000
+  }
+ ],
+ "sfx": [
+  {
+   "kind": "pop",
+   "at": 0.35
+  },
+  {
+   "kind": "whoosh",
+   "at": 1.05
+  },
+  {
+   "kind": "shock",
+   "at": 1.5
+  },
+  {
+   "kind": "tension",
+   "at": 2.2,
+   "n": 5,
+   "every": 0.3
+  },
+  {
+   "kind": "dun",
+   "at": 3.15
+  },
+  {
+   "kind": "boom",
+   "at": 3.8
+  },
+  {
+   "kind": "win",
+   "at": 4.4
+  },
+  {
+   "kind": "burst",
+   "at": 5.2,
+   "n": 10,
+   "every": 0.06
+  }
+ ]
+}
