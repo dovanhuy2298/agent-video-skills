@@ -1,5 +1,5 @@
 """Turn a PNG sprite sheet into a sprite JSON (so ready-made, licensed pixel art plugs into the engine).
-python tools/pixel-video.py import SHEET.png NAME --cell 16x24 --anim idle:0 --anim walk:1-4@7 --source "<url or author>" --license "CC0|own|<licence>" [--notint]
+python tools/pixel-art-video.py import SHEET.png NAME --cell 16x24 --anim idle:0 --anim walk:1-4@7 --source "<url or author>" --license "CC0|own|<licence>" [--notint]
 Cells are read left-to-right, top-to-bottom; frame 0 is the base picture; `a-b@fps` = frames a..b at that fps."""
 import json, os
 from PIL import Image

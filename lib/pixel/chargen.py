@@ -1,5 +1,5 @@
 """Parametric 14x20 humanoid sprites (variety without hand-drawing): idle, walk (4 frames), wave. Writes lib/pixel/sprites/NAME.json.
-python tools/pixel-video.py char NAME --coat e04a3c --hair 3a2418 --skin f2c9a0 --pants 2a2a3a --hat hood|cap|beanie|none --scarf RRGGBB --carry lantern|bag|none"""
+python tools/pixel-art-video.py char NAME --coat e04a3c --hair 3a2418 --skin f2c9a0 --pants 2a2a3a --hat hood|cap|beanie|none --scarf RRGGBB --carry lantern|bag|none"""
 import json, os
 from .sprites import _DIR
 

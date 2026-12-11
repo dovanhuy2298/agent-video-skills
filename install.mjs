@@ -6,7 +6,7 @@
 //
 // Project install (default): copies into <target>/<tool skills dir>, target defaults to the current dir.
 // --global: copies into the tool's user-level skills dir, so every project sees the skills.
-// --engine: copy the engines of pixel-video / short-toon (lib/, tools/) into <target>; automatic for project installs.
+// --engine: copy the engines of pixel-art-video / cutout-shorts (lib/, tools/) into <target>; automatic for project installs.
 // --docker: also copies docker-compose.yml + docker/ (local narration) into <target>.
 // Paths inside the skill docs ("skills/<name>/...") are rewritten to the real install location.
 
@@ -44,8 +44,8 @@ const srcRoot = path.join(here, "skills");
 const all = readdirSync(srcRoot).filter((n) => existsSync(path.join(srcRoot, n, "SKILL.md")));
 const want = opt("--skills") ? opt("--skills").split(",") : all;
 for (const w of want) if (!all.includes(w)) { console.error("Unknown skill: " + w + ". Available: " + all.join(", ")); process.exit(1); }
-// map-3d-history reads vox-style/references/hyperframes.md
-if (want.includes("map-3d-history") && !want.includes("vox-style")) want.push("vox-style");
+// relief-map-video reads editorial-explainer/references/hyperframes.md
+if (want.includes("relief-map-video") && !want.includes("editorial-explainer")) want.push("editorial-explainer");
 
 const textExt = /\.(md|mjs|js|json|py|html|css|svg|txt|ya?ml)$/i;
 const pathRe = new RegExp("(?<![\\w/.~-])skills/(" + all.join("|") + ")(?![\\w-])", "g");
@@ -66,11 +66,11 @@ for (const s of want) {
   walk(d).forEach(rewrite);
 }
 
-// pixel-video and short-toon run on engines that live in the working project (not inside the skill folder).
-// short-toon also reads the font from lib/pixel/fonts, so it needs lib/pixel too.
+// pixel-art-video and cutout-shorts run on engines that live in the working project (not inside the skill folder).
+// cutout-shorts also reads the font from lib/pixel/fonts, so it needs lib/pixel too.
 const ENGINES = {
-  "pixel-video": ["lib/pixel", "tools/pixel-video.py"],
-  "short-toon": ["lib/toon", "lib/pixel", "tools/toon-video.py"],
+  "pixel-art-video": ["lib/pixel", "tools/pixel-art-video.py"],
+  "cutout-shorts": ["lib/toon", "lib/pixel", "tools/toon-video.py"],
 };
 const needEngine = Object.keys(ENGINES).filter((k) => want.includes(k));
 if (needEngine.length && (flag("--engine") || !global)) {

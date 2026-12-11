@@ -5,7 +5,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-const BASE = ["what-if-toon", "map-3d-history", "vox-style", "pixel-video", "short-toon"];
+const BASE = ["doodle-3d-story", "relief-map-video", "editorial-explainer", "pixel-art-video", "cutout-shorts"];
 const PROJECT_DIRS = [".claude/skills", ".codex/skills", ".opencode/skills", ".agent/skills", ".agents/skills"];
 const USER_DIRS = ["~/.claude/skills", "~/.agents/skills", "~/.config/opencode/skills", "~/.gemini/antigravity/skills", "~/.gemini/antigravity-cli/skills", "~/.gemini/skills"];
 

@@ -10,7 +10,7 @@ Pick only what fits. Each question has a default (D) the user can accept with "o
 
 ## A. Language, voice, audience (all skills)
 
-- Narration language: Vietnamese / English / other (other needs a TTS voice that supports it; check [catalog](catalog-what-if-toon.md) "Voice"). D: keep.
+- Narration language: Vietnamese / English / other (other needs a TTS voice that supports it; check [catalog](catalog-doodle-3d-story.md) "Voice"). D: keep.
 - Voice: keep the default voice / a different voice (needs new TTS setup) / I record or bring my own narration file. D: keep.
 - Speaking speed and length: keep / shorter videos (how many minutes?) / longer.
 - Audience and tone: general public / kids / experts; serious / funny / dramatic. D: keep.
@@ -25,7 +25,7 @@ Pick only what fits. Each question has a default (D) the user can accept with "o
 - Frame rate and quality: 30 fps and high quality (D) / faster, lower quality drafts.
 - Logo, watermark, intro or outro: none (D) / add (provide the file).
 
-## C. what-if-toon specific
+## C. doodle-3d-story specific
 
 - Characters: keep the default cast / change names, ages, outfits and catchphrases / how many people per group.
 - Setting: keep the desert kit / I need another environment (forest, city, island, indoor): this is a big change, we start from one extra place.
@@ -36,7 +36,7 @@ Pick only what fits. Each question has a default (D) the user can accept with "o
 - Thumbnail: keep the A/B layout / change text size, colors, face style.
 - Knowledge and sources: keep strict sourcing / relax for fiction / add my trusted source list.
 
-## D. map-3d-history specific
+## D. relief-map-video specific
 
 - Map look: keep relief 2.5D / change palette, hillshade strength, contour lines.
 - Region and detail: default zoom and bounding box strategy; typical scale (one province / a country / a continent).
@@ -46,7 +46,7 @@ Pick only what fits. Each question has a default (D) the user can accept with "o
 - Data sources and credit line: keep AWS Terrain + OSM / other source (check license).
 - Narration sync: keep beat-based timing / manual timing.
 
-## E. vox-style specific
+## E. editorial-explainer specific
 
 - Visual branch: evidence/map, editorial collage, archival scrapbook, red documentary, battle-map diorama: which ones to keep, remove or add a new one?
 - Paper and texture: keep / cleaner / grungier.
@@ -56,7 +56,7 @@ Pick only what fits. Each question has a default (D) the user can accept with "o
 - Thumbnail toolkit: keep / change template.
 - Content rules: sourcing strictness, no-logo rules, how to credit archival images.
 
-## E2. pixel-video specific
+## E2. pixel-art-video specific
 
 - Look: keep the 240x135 pixel grid / different pixel density; palette moods (day, sunset, night, dawn, space) to keep, retune or add.
 - Scenes: which are missing for your stories (cave, village, underwater, train...)?
@@ -65,7 +65,7 @@ Pick only what fits. Each question has a default (D) the user can accept with "o
 - Text: caption and title font and size, thumbnail title style.
 - Engine is shared: ask whether to customize the shared engine (affects other videos) or an isolated copy.
 
-## E3. short-toon specific
+## E3. cutout-shorts specific
 
 - Series and narrator: keep first-person storytime ("tôi kể chuyện") / another format (dialogue, phone chat, list or comparison, pet gag).
 - Characters: keep the doll and animal presets / change outfits, hair, colors / a recurring cast for the series.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Editorial Explainer"
+  short_description: "Documentary HyperFrames và âm thanh Premiere"
+  default_prompt: "Dùng $editorial-explainer dựng documentary theo phong cách đã duyệt, chọn nhánh hình ảnh và quy trình âm thanh phù hợp brief."

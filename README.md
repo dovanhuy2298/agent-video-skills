@@ -8,30 +8,30 @@ Five video skills (plus one that customizes them) that turn an idea into a finis
 
 | Skill | What it makes | Look |
 |---|---|---|
-| [`what-if-toon`](skills/what-if-toon) | "What if…?" animated stories with real survival or practical knowledge: full multi-part script, narration, subtitles, thumbnail | Doodle characters walking and working in a 3D night scene |
-| [`map-3d-history`](skills/map-3d-history) | History or campaign map videos on real terrain | Relief 2.5D map, tilted camera, glowing march routes, flags, big numbers |
-| [`pixel-video`](skills/pixel-video) | 8-bit pixel art videos with chiptune music: scenes, characters and a soundtrack described in one JSON spec, rendered by a shared engine | Retro pixel art, upscaled to 1080p |
-| [`short-toon`](skills/short-toon) | Vertical 9:16 YouTube Shorts: 2D cut-out characters, first-person stories with a twist, chat and dialogue scenes, synthetic voice, music and sound effects, from one JSON spec | Flat cut-out dolls and animals, big captions |
-| [`vox-style`](skills/vox-style) | Documentary explainers with maps, highlighted documents and collage | Paper texture, cut-out photos, typography, plus an audio finishing workflow |
+| [`doodle-3d-story`](skills/doodle-3d-story) | "What if…?" animated stories with real survival or practical knowledge: full multi-part script, narration, subtitles, thumbnail | Doodle characters walking and working in a 3D night scene |
+| [`relief-map-video`](skills/relief-map-video) | History or campaign map videos on real terrain | Relief 2.5D map, tilted camera, glowing march routes, flags, big numbers |
+| [`pixel-art-video`](skills/pixel-art-video) | 8-bit pixel art videos with chiptune music: scenes, characters and a soundtrack described in one JSON spec, rendered by a shared engine | Retro pixel art, upscaled to 1080p |
+| [`cutout-shorts`](skills/cutout-shorts) | Vertical 9:16 YouTube Shorts: 2D cut-out characters, first-person stories with a twist, chat and dialogue scenes, synthetic voice, music and sound effects, from one JSON spec | Flat cut-out dolls and animals, big captions |
+| [`editorial-explainer`](skills/editorial-explainer) | Documentary explainers with maps, highlighted documents and collage | Paper texture, cut-out photos, typography, plus an audio finishing workflow |
 
 
 ### Previews
 
 | | |
 |---|---|
-| ![what-if-toon preview](docs/media/what-if-toon.webp)<br>`what-if-toon` · [▶ with sound](docs/media/what-if-toon.mp4) | ![map-3d-history preview](docs/media/map-3d-history.webp)<br>`map-3d-history` · [▶ with sound](docs/media/map-3d-history.mp4) |
-| ![pixel-video preview](docs/media/pixel-video.webp)<br>`pixel-video` · [▶ with sound](docs/media/pixel-video.mp4) | ![vox-style preview](docs/media/vox-style.webp)<br>`vox-style` · [▶ with sound](docs/media/vox-style.mp4) |
-| ![short-toon preview](docs/media/short-toon.webp)<br>`short-toon` · [▶ with sound](docs/media/short-toon.mp4) | |
+| ![doodle-3d-story preview](docs/media/doodle-3d-story.webp)<br>`doodle-3d-story` · [▶ with sound](docs/media/doodle-3d-story.mp4) | ![relief-map-video preview](docs/media/relief-map-video.webp)<br>`relief-map-video` · [▶ with sound](docs/media/relief-map-video.mp4) |
+| ![pixel-art-video preview](docs/media/pixel-art-video.webp)<br>`pixel-art-video` · [▶ with sound](docs/media/pixel-art-video.mp4) | ![editorial-explainer preview](docs/media/editorial-explainer.webp)<br>`editorial-explainer` · [▶ with sound](docs/media/editorial-explainer.mp4) |
+| ![cutout-shorts preview](docs/media/cutout-shorts.webp)<br>`cutout-shorts` · [▶ with sound](docs/media/cutout-shorts.mp4) | |
 
-Short clips rendered from each skill's starter template (about 8 seconds, with no narration), not finished productions. The sound is a synthetic Vietnamese voice (VieNeu-TTS, made with the `tts-local` container) and the pixel-video chiptune music, both generated, with no third-party audio.
+Short clips rendered from each skill's starter template (about 8 seconds, with no narration), not finished productions. The sound is a synthetic Vietnamese voice (VieNeu-TTS, made with the `tts-local` container) and the pixel-art-video chiptune music, both generated, with no third-party audio.
 
 ### Make them yours: `custom-video-skill`
 
-A fourth skill, [`custom-video-skill`](skills/custom-video-skill), helps you adapt the three above. Say "customize the what-if-toon skill" (or `/custom-video-skill`) and the agent asks which skill, interviews you with short questions (voice and language, fonts and colors, characters, map look, script length, thumbnail, approval gates...), shows a change plan, then applies it to a **personal copy** so updates to the originals never overwrite your changes. It verifies with a short preview and keeps a change log.
+A fourth skill, [`custom-video-skill`](skills/custom-video-skill), helps you adapt the three above. Say "customize the doodle-3d-story skill" (or `/custom-video-skill`) and the agent asks which skill, interviews you with short questions (voice and language, fonts and colors, characters, map look, script length, thumbnail, approval gates...), shows a change plan, then applies it to a **personal copy** so updates to the originals never overwrite your changes. It verifies with a short preview and keeps a change log.
 
 ## Quick install
 
-Requirements: Node.js 20+, ffmpeg, Chrome/Chromium (HyperFrames renders with it), Python 3.10+ (`pip install numpy pillow` for `pixel-video` and `short-toon`). Docker with an NVIDIA GPU is only needed for local narration.
+Requirements: Node.js 20+, ffmpeg, Chrome/Chromium (HyperFrames renders with it), Python 3.10+ (`pip install numpy pillow` for `pixel-art-video` and `cutout-shorts`). Docker with an NVIDIA GPU is only needed for local narration.
 
 ```bash
 git clone <repo-url> agent-video-skills
@@ -52,17 +52,17 @@ The script copies the skills into the folder your agent reads and rewrites the p
 
 OpenCode also reads `skills/` and `.agents/skills/`. If you use several agents, one install into `.agents/skills/` (`--tool agents`) covers OpenCode and Antigravity CLI.
 
-Options: `--skills what-if-toon,vox-style` installs a subset (`map-3d-history` always pulls in `vox-style`), `--dry` previews without writing anything.
+Options: `--skills doodle-3d-story,editorial-explainer` installs a subset (`relief-map-video` always pulls in `editorial-explainer`), `--dry` previews without writing anything.
 
-`pixel-video` and `short-toon` also need their engines in the project where you make videos: `lib/pixel/` + `tools/pixel-video.py`, and `lib/toon/` + `tools/toon-video.py` (the toon engine reads its font from `lib/pixel/`). A project-level install copies them for you; existing engine folders are never overwritten. For a `--global` install, run once in your project: `node install.mjs --tool <tool> --skills pixel-video,short-toon --engine`. The synthetic voice of `short-toon` needs Docker (see Narration); without it you can still build silent drafts with `--fake`.
+`pixel-art-video` and `cutout-shorts` also need their engines in the project where you make videos: `lib/pixel/` + `tools/pixel-art-video.py`, and `lib/toon/` + `tools/toon-video.py` (the toon engine reads its font from `lib/pixel/`). A project-level install copies them for you; existing engine folders are never overwritten. For a `--global` install, run once in your project: `node install.mjs --tool <tool> --skills pixel-art-video,cutout-shorts --engine`. The synthetic voice of `cutout-shorts` needs Docker (see Narration); without it you can still build silent drafts with `--fake`.
 
 ### Manual install (no script)
 
-Copy `skills/<skill-name>` into the path from the table. Install `vox-style` together with `map-3d-history`. In the skill docs, paths like `skills/<name>/...` mean that skill's folder, so replace them with where you installed it.
+Copy `skills/<skill-name>` into the path from the table. Install `editorial-explainer` together with `relief-map-video`. In the skill docs, paths like `skills/<name>/...` mean that skill's folder, so replace them with where you installed it.
 
 ### Narration (optional)
 
-`what-if-toon` and `map-3d-history` generate voice through Docker: VieNeu-TTS (Vietnamese) and Kokoro (English), then Whisper for word timing. No account or API key is needed. `docker-compose.yml` and `docker/` must sit in the root of the project where you make videos (`--docker` copies them for you):
+`doodle-3d-story` and `relief-map-video` generate voice through Docker: VieNeu-TTS (Vietnamese) and Kokoro (English), then Whisper for word timing. No account or API key is needed. `docker-compose.yml` and `docker/` must sit in the root of the project where you make videos (`--docker` copies them for you):
 
 ```bash
 docker compose build tts-local ai
@@ -74,11 +74,11 @@ Without Docker, supply your own `narration.mp3` and word timings and skip this s
 
 Open your agent in the project and ask in plain words:
 
-- "Make a what-if video: 100 ordinary people vs 20 experts in a desert" → `what-if-toon`
-- "Make a campaign map video about the Bạch Đằng battle" → `map-3d-history`
-- "Make a Vox-style explainer about …" → `vox-style`
+- "Make a what-if video: 100 ordinary people vs 20 experts in a desert" → `doodle-3d-story`
+- "Make a campaign map video about the Bạch Đằng battle" → `relief-map-video`
+- "Make a Vox-style explainer about …" → `editorial-explainer`
 
-Each skill interviews you first, then goes through approval gates before rendering. Read each skill's `SKILL.md` for the exact steps. If your agent does not pick a skill up on its own, name it in the prompt (for example "use the what-if-toon skill").
+Each skill interviews you first, then goes through approval gates before rendering. Read each skill's `SKILL.md` for the exact steps. If your agent does not pick a skill up on its own, name it in the prompt (for example "use the doodle-3d-story skill").
 
 To let an agent set everything up for you, point it at [SETUP_FOR_AGENT.md](SETUP_FOR_AGENT.md).
 

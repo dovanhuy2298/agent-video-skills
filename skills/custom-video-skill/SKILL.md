@@ -1,6 +1,6 @@
 ---
 name: custom-video-skill
-description: Guided customization of the video skills in this set (what-if-toon, map-3d-history, vox-style, pixel-video, short-toon). The agent asks which skill the user wants to change, interviews them with short Q&A about what to change (voice and language, visual style, fonts and colors, characters, scenes, map look, script length and tone, thumbnail, workflow gates), maps each answer to the exact files, shows a change plan, applies it to a personal copy (fork) so upstream updates never overwrite it, then verifies with a short preview. Use when the user says "custom skill", "customize the video skill", "change the style/voice/font of my video skill", "make this skill work my way", "/custom-video-skill", or asks to adapt, tweak, rebrand or localize what-if-toon, map-3d-history, vox-style, pixel-video or short-toon. Not for making a video (use the video skill itself).
+description: Guided customization of the video skills in this set (doodle-3d-story, relief-map-video, editorial-explainer, pixel-art-video, cutout-shorts). The agent asks which skill the user wants to change, interviews them with short Q&A about what to change (voice and language, visual style, fonts and colors, characters, scenes, map look, script length and tone, thumbnail, workflow gates), maps each answer to the exact files, shows a change plan, applies it to a personal copy (fork) so upstream updates never overwrite it, then verifies with a short preview. Use when the user says "custom skill", "customize the video skill", "change the style/voice/font of my video skill", "make this skill work my way", "/custom-video-skill", or asks to adapt, tweak, rebrand or localize doodle-3d-story, relief-map-video, editorial-explainer, pixel-art-video or cutout-shorts. Not for making a video (use the video skill itself).
 ---
 
 # Custom Video Skill
@@ -11,7 +11,7 @@ Help the user reshape one of the video skills to fit their channel, language, ta
 
 ## Ground rules
 
-1. **Fork by default.** Never edit an installed original in place unless the user explicitly chooses it. A fork is a full copy under a new name (for example `my-what-if-toon`), so reinstalling or updating the original never wipes the changes. Make it with `scripts/fork-skill.mjs`. In-place edits get a backup first (`--backup`).
+1. **Fork by default.** Never edit an installed original in place unless the user explicitly chooses it. A fork is a full copy under a new name (for example `my-doodle-3d-story`), so reinstalling or updating the original never wipes the changes. Make it with `scripts/fork-skill.mjs`. In-place edits get a backup first (`--backup`).
 2. **One question set per round, at most 4 questions, each with a default** the user can accept with "ok". Offer concrete options, not open essays. Never interrogate for things you can read from the files.
 3. **Skill-level vs video-level.** First ask whether the change is for the skill from now on (edit the skill) or only for the one video being made (edit that video's project, leave the skill alone). Only skill-level changes belong here.
 4. **No change without an approved plan.** Show the plan (files, what changes, risk) and wait for "go". Then apply.
@@ -28,11 +28,11 @@ Details, scripts and question templates are in [references/workflow.md](referenc
 2. **Pick the skill** (one at a time) and **pick the mode**: new fork (recommended), continue an existing fork, or in-place with backup.
 3. **Interview** with the question bank [references/question-bank.md](references/question-bank.md): start with the goal ("what feels wrong or missing?"), then go area by area from that skill's catalog. Skip areas the user does not care about.
 4. **Map answers to change points** with the catalog for that skill:
-   - [catalog-what-if-toon.md](references/catalog-what-if-toon.md)
-   - [catalog-map-3d-history.md](references/catalog-map-3d-history.md)
-   - [catalog-vox-style.md](references/catalog-vox-style.md)
-   - [catalog-pixel-video.md](references/catalog-pixel-video.md)
-   - [catalog-short-toon.md](references/catalog-short-toon.md)
+   - [catalog-doodle-3d-story.md](references/catalog-doodle-3d-story.md)
+   - [catalog-relief-map-video.md](references/catalog-relief-map-video.md)
+   - [catalog-editorial-explainer.md](references/catalog-editorial-explainer.md)
+   - [catalog-pixel-art-video.md](references/catalog-pixel-art-video.md)
+   - [catalog-cutout-shorts.md](references/catalog-cutout-shorts.md)
    Anything not in a catalog: read the skill's `SKILL.md` and references, find the file that owns the behavior, then say plainly if it needs new code.
 5. **Plan, get approval, apply** (small edits first, one area at a time).
 6. **Verify** with a short preview and the skill's checks, show the result to the user, iterate.
@@ -42,6 +42,6 @@ Details, scripts and question templates are in [references/workflow.md](referenc
 
 - Easy (config, text, small edits): language and voice choice, fonts, colors, titles, durations, resolution, script length and tone rules, interview questions, approval gates, thumbnail layout, map palette and camera defaults, cast list.
 - Medium (new library entries): new places, actions, props, explainer diagrams, map emblems, composition templates.
-- Hard (say so before promising): a whole new environment kit for `what-if-toon`, new rendering engines, new TTS voices that need new model downloads, features the underlying tool (HyperFrames, three.js) cannot do.
+- Hard (say so before promising): a whole new environment kit for `doodle-3d-story`, new rendering engines, new TTS voices that need new model downloads, features the underlying tool (HyperFrames, three.js) cannot do.
 
 If a request is hard, offer the closest easy version first and let the user decide.
